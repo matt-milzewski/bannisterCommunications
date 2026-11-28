@@ -44,6 +44,15 @@ jobs:
         run: |
           aws s3 sync _site/ s3://bannistercommunications --delete --exclude ".DS_Store"
           
+      - name: Deploy CloudFront redirects (non-www and moved URLs)
+        # Needs cloudfront:*Function* plus Get/UpdateDistribution on the deploy
+        # IAM user. If those are missing this step fails on its own and the
+        # site deploy still goes ahead.
+        continue-on-error: true
+        env:
+          CLOUDFRONT_DISTRIBUTION_ID: E3KB8JOG7W9DQD
+        run: bash scripts/deploy-redirects.sh
+
       - name: Invalidate CloudFront
         run: |
           aws cloudfront create-invalidation --distribution-id E3KB8JOG7W9DQD --paths "/*"

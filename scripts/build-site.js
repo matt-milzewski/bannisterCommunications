@@ -75,7 +75,7 @@ const servicePages = [
     h2Benefits: "What a Well-Planned CCTV System Gives You",
     h2Scope: "Planning, Cabling and Handover for Your CCTV Install",
     h2Local: "CCTV Installers for Maryborough, Hervey Bay and Gympie",
-    h2Related: "Pair CCTV With 4G Cameras, Alarms and Access Control",
+    h2Related: "Pair CCTV With 4G Cameras, Alarms and Wireless Links",
     h2Cta: "Get a CCTV Quote for Your Property",
     benefits: [
       ["Clear evidence", "High-resolution cameras, night vision and correctly planned viewing angles help capture usable footage rather than simply adding more cameras."],
@@ -198,46 +198,6 @@ const servicePages = [
       ["Can an alarm send alerts to my phone?", "Compatible systems send notifications and allow remote arming and disarming through a smartphone app. Available features depend on the equipment and communication setup selected."],
       ["Can an alarm work with my CCTV cameras?", "Yes. Cameras, alarms and active deterrence can be designed as complementary layers so you can detect activity and then review what happened."],
       ["Do you install alarms for commercial properties on the Fraser Coast?", "Yes. We work with homes, shops, offices, sheds and other commercial or rural sites throughout Maryborough, Hervey Bay and Gympie."],
-    ],
-  },
-  {
-    slug: "access-control-intercoms.html",
-    title: "Key Fob Access Control & Intercoms | Hervey Bay & Maryborough",
-    description:
-      "Key fob access control, keypad entry and video intercoms for schools, businesses and homes in Hervey Bay, Maryborough and Gympie. Call 0416 945 872.",
-    name: "Access Control and Intercom Installation",
-    short: "Access Control Installation",
-    quoteService: "Intercom/Access Control",
-    keywords: ["access control", "fob", "intercom", "gate", "keypad"],
-    eyebrow: "Know who comes and goes",
-    heading: "Key Fob Access Control & Intercoms in Hervey Bay, Maryborough and Gympie",
-    intro:
-      "Bannister Communications installs key fob and keypad access control, video intercoms and gate entry systems for schools, childcare centres, clubs, offices, body corporates and acreage homes across Hervey Bay, Maryborough and Gympie. Lost a fob? Delete it in seconds instead of changing the locks.",
-    image: "/assets/images/gate-keeper-intercom.webp",
-    imageAlt: "PSA Gate Keeper keypad intercom and access control unit",
-    h2Benefits: "What Access Control Does for a School or Business",
-    h2Scope: "Access Control and Intercom Installation, Start to Finish",
-    h2Local: "Access Control Installers in Hervey Bay, Maryborough and Gympie",
-    h2Related: "Tie Access Control Into CCTV and Alarms",
-    h2Cta: "Get an Access Control Quote",
-    benefits: [
-      ["Control every door", "Give staff, families, contractors or residents a fob or code, set the hours it works, and remove it the moment it is no longer needed."],
-      ["See who is at the gate", "Video intercoms let you see and talk to visitors and unlock a door or gate from your phone, whether you are in the office or off site."],
-      ["Layered with CCTV", "Pair entry points with cameras so any door event can be checked against footage when it matters."],
-    ],
-    included: [
-      "Site walk-through of doors, gates and entry points",
-      "Key fob, card and keypad readers",
-      "Door strikes, magnetic locks and electric gate integration",
-      "PSA Gate Keeper video intercoms with phone unlock",
-      "User setup with time restrictions and access levels",
-      "Training for the staff who will manage users day to day",
-    ],
-    questions: [
-      ["Do you install key fob systems for schools in Hervey Bay?", "Yes. We install key fob and keypad access control for schools, childcare centres and clubs around Hervey Bay, Maryborough and Gympie, with time-based access so doors only open when they should."],
-      ["What happens if someone loses a key fob?", "The fob is deleted from the system and stops working straight away. A replacement is issued without rekeying any locks."],
-      ["Can I unlock the gate from my phone?", "Compatible video intercoms let you see, speak to and let in visitors from a phone app, so you don't need to be at the gate."],
-      ["Can access control work with my existing CCTV?", "Usually, yes. We assess the existing cameras and recorder and position cameras to cover the controlled doors and gates."],
     ],
   },
   {
@@ -406,11 +366,11 @@ const townPages = [
     distance: "",
     title: "Security Systems & CCTV Maryborough | Local Installer",
     metaDescription:
-      "Maryborough CCTV, alarm, 4G camera and access control installation from a local, licensed installer with 25+ years' experience. Call 0416 945 872.",
+      "Maryborough CCTV, alarm, 4G camera and data cabling installation from a local, licensed installer with 25+ years' experience. Call 0416 945 872.",
     h1: "CCTV, Alarms & Security Systems in Maryborough",
     image: "/assets/images/home-safety-connected.webp",
     lead:
-      "Maryborough is home for Bannister Communications. Craig Bannister has lived and worked here for more than 25 years, and most weeks the van never leaves the Fraser Coast. We install and maintain CCTV, alarm systems, access control, 4G solar cameras, point-to-point wireless, data cabling and TV antennas for Maryborough homes, businesses, sheds and rural blocks — with the short response times and after-install support that only a local installer can give.",
+      "Maryborough is home for Bannister Communications. Craig Bannister has lived and worked here for more than 25 years, and most weeks the van never leaves the Fraser Coast. We install and maintain CCTV, alarm systems, 4G solar cameras, point-to-point wireless, data cabling and TV antennas for Maryborough homes, businesses, sheds and rural blocks — with the short response times and after-install support that only a local installer can give.",
     suburbs: [
       "Maryborough CBD", "Granville", "Tinana", "Maryborough West", "Aldershot", "Oakhurst",
       "Bidwill", "St Helens", "Tiaro", "Howard", "Torbanlea", "Bauple",
@@ -444,7 +404,7 @@ const townPages = [
     h1: "Security Cameras, CCTV & Security Systems in Hervey Bay",
     image: "/assets/images/home-safety-connected.webp",
     lead:
-      "Bannister Communications installs and services security cameras, CCTV, alarm systems, key fob access control and 4G solar cameras for homes, businesses and schools right across Hervey Bay. Craig Bannister is based in Maryborough, about 35 minutes from the Esplanade, and has worked on Fraser Coast properties for more than 25 years. Every job is quoted and designed around your property — the entry points that matter, the way you want to review footage, and the conditions the equipment has to survive close to the water.",
+      "Bannister Communications installs and services security cameras, CCTV, alarm systems and 4G solar cameras for homes, businesses and schools right across Hervey Bay. Craig Bannister is based in Maryborough, about 35 minutes from the Esplanade, and has worked on Fraser Coast properties for more than 25 years. Every job is quoted and designed around your property — the entry points that matter, the way you want to review footage, and the conditions the equipment has to survive close to the water.",
     suburbs: [
       "Pialba", "Scarness", "Torquay", "Urangan", "Point Vernon", "Urraween", "Kawungan",
       "Wondunna", "Eli Waters", "Craignish", "Dundowran Beach", "Booral", "River Heads",
@@ -459,7 +419,7 @@ const townPages = [
       ["Holiday lets and body corporate properties",
         "A large share of Hervey Bay housing is holiday rental, unit blocks and body-corporate managed. Those jobs have their own requirements — common-property coverage that respects unit privacy, footage access for a manager who is not on site, and systems a cleaner or caretaker can arm without a training session. We have set up shared and multi-tenant systems around Urangan and Torquay and can work with your body corporate or letting agent."],
       ["Businesses, schools and commercial sites",
-        "Hervey Bay's shops, offices, workshops, schools and clubs need more than a few cameras on the eaves. Commercial security systems cover car parks, loading areas, tills and entrances, keep footage long enough for insurers and police, and often add key fob access control so you know who opened up and when. We design commercial systems around how the site actually runs and can schedule regular maintenance visits so the system is checked before it is needed."],
+        "Hervey Bay's shops, offices, workshops, schools and clubs need more than a few cameras on the eaves. Commercial security systems cover car parks, loading areas, tills and entrances, keep footage long enough for insurers and police, and often pair cameras with an alarm or active deterrence. We design commercial systems around how the site actually runs and can schedule regular maintenance visits so the system is checked before it is needed."],
       ["A phone-first, retiree-friendly setup",
         "Many of our Hervey Bay customers are retired and want one thing above all: open an app, see the front door, the caravan or the garage, wherever they are. We set the app up on your device, not just ours, show you how live view, playback and alerts work, and leave written notes. If someone changes it later, you can still call us."],
     ],
@@ -936,13 +896,6 @@ const TOWN_SERVICE_BLOCKS = [
     anchor: "alarm systems",
   },
   {
-    slug: "access-control-intercoms.html",
-    h3: "Access control & intercoms",
-    copy: () =>
-      `Key fob and keypad entry, door strikes, electric gates and video intercoms for schools, businesses, body corporates and acreage homes. Lost fobs are deleted in seconds, with no locks to change.`,
-    anchor: "key fob access control",
-  },
-  {
     slug: "cctv-maintenance.html",
     h3: "CCTV maintenance & repairs",
     copy: () =>
@@ -1000,10 +953,6 @@ function townFaq(town) {
       `They do different jobs. An alarm is about getting people out and getting a response when someone is somewhere they should not be. CCTV is about seeing what happened and identifying who. Most security-conscious ${town.name} homes end up with both, layered together — see our <a href="/alarm-systems.html">alarm systems</a> and <a href="/cctv-installation.html">CCTV installation</a> pages — and we can phase it if budget is tight.`,
     ],
     [
-      `Do you do access control and key fob systems for ${town.name} schools and businesses?`,
-      `Yes. We install Gate Keeper intercoms and <a href="/access-control-intercoms.html">key fob access control</a> alongside CCTV and alarms, including keypad entry, door strikes, electric gates and multi-user access with time restrictions, for schools, childcare, clubs and commercial sites.`,
-    ],
-    [
       `Can you put a camera somewhere with no power or internet?`,
       `Yes. A <a href="/4g-solar-cameras.html">4G solar camera</a> has its own solar panel and SIM, so it works at a gate, shed or building site with no power or wifi. Where you would rather keep everything on one recorder, a <a href="/point-to-point-wireless.html">point-to-point wireless link</a> can carry footage back to the house.`,
     ],
@@ -1020,7 +969,7 @@ function townSchema(town, faq) {
       name: `Security and Communications Installation in ${town.name}`,
       url: `${site.url}/${town.slug}`,
       description: town.metaDescription,
-      serviceType: "CCTV, security camera, alarm, access control and 4G camera installation",
+      serviceType: "CCTV, security camera, alarm and 4G camera installation",
       areaServed: { "@type": "City", name: `${town.name}, Queensland` },
       provider: { "@id": `${site.url}/#business` },
     },
@@ -1088,7 +1037,7 @@ function renderTownPage(town) {
       ${splitHero({
         eyebrow: `${town.name} security & communications`,
         heading: town.h1,
-        subtitle: `Security cameras, alarms, access control and 4G cameras for ${town.name} homes and businesses${distanceClause}.`,
+        subtitle: `Security cameras, CCTV, alarms and 4G cameras for ${town.name} homes and businesses${distanceClause}.`,
         image: town.image,
         imageAlt: `Home security equipment installed by Bannister Communications for ${town.name} properties`,
         quoteLabel: `Request a ${town.name} Quote`,
@@ -1405,7 +1354,6 @@ function writeSitemap(posts) {
     { url: "/cctv-installation.html", priority: "0.9", src: generatorInputs },
     { url: "/alarm-systems.html", priority: "0.8", src: generatorInputs },
     { url: "/4g-solar-cameras.html", priority: "0.9", src: generatorInputs },
-    { url: "/access-control-intercoms.html", priority: "0.8", src: generatorInputs },
     { url: "/cctv-maintenance.html", priority: "0.8", src: generatorInputs },
     { url: "/point-to-point-wireless.html", priority: "0.8", src: generatorInputs },
     { url: "/data-cabling-antennas.html", priority: "0.8", src: generatorInputs },

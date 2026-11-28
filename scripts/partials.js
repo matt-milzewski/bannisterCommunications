@@ -48,7 +48,6 @@ const serviceNav = [
   { slug: "cctv-installation.html", label: "CCTV & Security Cameras" },
   { slug: "4g-solar-cameras.html", label: "4G & Solar Cameras" },
   { slug: "alarm-systems.html", label: "Alarm Systems" },
-  { slug: "access-control-intercoms.html", label: "Access Control & Intercoms" },
   { slug: "cctv-maintenance.html", label: "CCTV Maintenance" },
   { slug: "point-to-point-wireless.html", label: "Point-to-Point Wireless" },
   { slug: "data-cabling-antennas.html", label: "TV Antennas & Data Cabling" },

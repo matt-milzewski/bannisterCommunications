@@ -59,12 +59,11 @@ const allPages = [
   "alarm-systems.html",
   "data-cabling-antennas.html",
   "4g-solar-cameras.html",
-  "access-control-intercoms.html",
   "cctv-maintenance.html",
   "point-to-point-wireless.html",
 ];
 
-const servicePageList = ["cctv-installation.html", "4g-solar-cameras.html", "alarm-systems.html", "access-control-intercoms.html", "cctv-maintenance.html", "point-to-point-wireless.html", "data-cabling-antennas.html"];
+const servicePageList = ["cctv-installation.html", "4g-solar-cameras.html", "alarm-systems.html", "cctv-maintenance.html", "point-to-point-wireless.html", "data-cabling-antennas.html"];
 
 /* ---- 1. Titles / H1s: no "Wide Bay" or "Regional Queensland" as the lead ---- */
 for (const page of allPages) {
@@ -211,7 +210,7 @@ for (const page of [...allPages, "404.html"]) {
   check(`${page} no longer offers Starlink`, !/starlink/i.test(text));
 }
 check("sitemap has no starlink-wireless.html", !sitemap.includes("starlink-wireless"));
-for (const loc of ["/4g-solar-cameras.html", "/point-to-point-wireless.html", "/access-control-intercoms.html", "/cctv-maintenance.html"]) {
+for (const loc of ["/4g-solar-cameras.html", "/point-to-point-wireless.html", "/cctv-maintenance.html"]) {
   check(`sitemap has ${loc}`, sitemap.includes(`https://www.bannistercommunications.com${loc}`));
 }
 
@@ -224,7 +223,8 @@ assertIncludes("starlink-wireless.html", 'url=/point-to-point-wireless.html');
   const hb = read("hervey-bay.html");
   check("hervey-bay title names security cameras", /security cameras/i.test(titleOf(hb)));
   check("hervey-bay title names security systems", /security systems/i.test(titleOf(hb)));
-  check("hervey-bay links to access control page", hb.includes('href="/access-control-intercoms.html"'));
+  check("hervey-bay links to 4G camera page", hb.includes('href="/4g-solar-cameras.html"'));
+  check("no access control page in build", !fs.existsSync(path.join(outDir, "access-control-intercoms.html")));
 }
 
 /* ---- 18. Conversion hooks ---- */

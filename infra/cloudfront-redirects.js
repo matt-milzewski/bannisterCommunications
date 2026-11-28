@@ -1,9 +1,10 @@
 // CloudFront Function (viewer-request), runtime cloudfront-js-2.0.
 // Distribution E3KB8JOG7W9DQD, Default (*) behaviour, Viewer request.
 //
-// This is NOT deployed by the GitHub workflow. Paste it into
-// CloudFront > Functions > bannister-redirects, Save, Publish, and make sure it
-// is associated with the distribution. See CHANGED_URLS.md section 2.
+// Deployed by .github/workflows/deploy.yml via scripts/deploy-redirects.sh on
+// every push to main (after the S3 sync). If that step fails, check the
+// Actions log: it usually means the deploy IAM user lacks CloudFront function
+// permissions. See CHANGED_URLS.md.
 //
 // 1. Any non-www or http request -> https://www.bannistercommunications.com (301)
 // 2. Moved / legacy paths -> their new page (301)

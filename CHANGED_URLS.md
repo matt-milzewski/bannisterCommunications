@@ -10,7 +10,6 @@ impressions, almost every click branded; Hervey Bay queries sitting at position 
 | URL | Targets |
 | --- | --- |
 | `/4g-solar-cameras.html` | 4G / solar cameras, PSA Centrii SolGuard 360 4G (CENSLPTCAM-4G) spotlight from the PSA datasheet |
-| `/access-control-intercoms.html` | "school key fob security systems hervey bay" (83 impr, pos 14), Salto/fob queries |
 | `/cctv-maintenance.html` | "business cctv maintenance", "cctv maintenance plan", checklist queries (about 300 impr, pos 13) |
 | `/point-to-point-wireless.html` | Replaces `/starlink-wireless.html`. Hikvision wireless bridges. |
 
@@ -18,10 +17,10 @@ impressions, almost every click branded; Hervey Bay queries sitting at position 
 
 | URL | What changed |
 | --- | --- |
-| `/hervey-bay.html` | Title now "Security Cameras & Security Systems Hervey Bay", new H1/meta, commercial and schools section, links to access control and 4G pages |
+| `/hervey-bay.html` | Title now "Security Cameras & Security Systems Hervey Bay", new H1/meta, commercial and schools section, links to the 4G camera page |
 | `/data-cabling-antennas.html` | Retitled to lead with TV antenna installation ("tv antenna installation hervey bay", pos 26); new banner image |
 | All town + service pages | New split hero, quote links preselect the service on the contact form, accordion FAQs, Starlink removed |
-| `/`, `/services.html`, `/about.html`, `/contact.html` | Starlink removed; 4G, access control, maintenance and wireless link services added; homepage rebuilt with "How it works" and 8 service cards |
+| `/`, `/services.html`, `/about.html`, `/contact.html` | Starlink removed; 4G, CCTV maintenance and wireless link services added; homepage rebuilt with "How it works" and 8 service cards |
 | Blog posts | Contextual call to action per post (maintenance posts point to `/cctv-maintenance.html` etc.) |
 
 ### Removed / moved
@@ -36,9 +35,13 @@ Craig can also fix those two slugs in the CMS. If he does, the build map just st
 
 ### Manual steps for Matt
 
-1. **The non-www redirect is still not live.** On 28 Nov `https://bannistercommunications.com/` served the page directly instead of a 301, and Search Console shows the homepage and ~10 blog posts indexed on both hosts. Deploy `infra/cloudfront-redirects.js` as described in section 2a below (it supersedes the code block there), publish it and associate it with distribution `E3KB8JOG7W9DQD`, then invalidate `/*`. Check with `curl -sI https://bannistercommunications.com/` (expect 301 to www).
+1. **The non-www redirect is still not live** (on 28 Nov `https://bannistercommunications.com/` served the page instead of a 301, and Search Console shows pages indexed on both hosts). The deploy workflow now publishes `infra/cloudfront-redirects.js` as the CloudFront Function `bannister-redirects` and attaches it to `E3KB8JOG7W9DQD` as the viewer-request function, right after the S3 sync. After merging, open the Actions run and check the "Deploy CloudFront redirects" step:
+   - Green: done. Confirm with `curl -sI https://bannistercommunications.com/` (expect `301` to www).
+   - Red with AccessDenied: the deploy IAM user needs `cloudfront:CreateFunction`, `UpdateFunction`, `DescribeFunction`, `PublishFunction`, `GetDistributionConfig` and `UpdateDistribution`. Add them and re-run the workflow, or paste the file into CloudFront by hand.
+   - Warning about another viewer-request function: one is already attached and the script will not replace it. Merge the redirect code into it by hand.
+   The site deploy goes ahead either way.
 2. **Analytics / conversions.** The site had no analytics, so there was no way to tell which keywords produce enquiries. Create a GA4 property, then add a GitHub repo variable `GA4_MEASUREMENT_ID` (e.g. `G-XXXXXXX`). The next deploy injects the tag. Events sent: `call_click`, `whatsapp_click`, `email_click`, `quote_click` (with a label for which button) and `generate_lead` on successful form submit. Mark `generate_lead` and `call_click` as key events in GA4, and link GA4 to Search Console.
-3. **Google Business Profile.** Add the new services (4G cameras, access control, CCTV maintenance, wireless links) and remove Starlink if it is listed.
+3. **Google Business Profile.** Add the new services (4G cameras, CCTV maintenance, wireless links) and remove Starlink if it is listed.
 4. Request indexing for the four new pages and `/hervey-bay.html`.
 
 ---
@@ -220,3 +223,8 @@ photo as the hero figure — genuine, not misleading — and nothing is broken.
 - [ ] `curl -sI https://www.bannistercommunications.com/our-services/` returns `301` to
       `/services.html`.
 - [ ] `git diff --stat main` shows no files under `blog/` or `data/cmsBlogPosts.json`.
+
+
+### Access control
+
+The new key fob access control page was dropped before launch because it is not confirmed that Craig offers it. Older content still mentions intercoms and access control: the "Intercoms & Access Control" section on `/services.html`, the Gate Keeper card on the homepage, and the alarm page's "Layer your alarm with CCTV and access control". Confirm with Craig and remove those if he does not do it.
