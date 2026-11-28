@@ -6,6 +6,7 @@ const {
   site,
   towns,
   escapeHtml,
+  analyticsHead,
   navHtml,
   footerHtml,
   trustStripHtml,
@@ -33,6 +34,7 @@ const copyExcludes = new Set([
   "content",
   "data",
   "docs",
+  "infra",
   "node_modules",
   "scripts",
 ]);
@@ -62,6 +64,7 @@ const servicePages = [
       "CCTV installation for Maryborough, Hervey Bay and Gympie homes, businesses and rural properties. Smart detection and phone viewing. Call 0416 945 872.",
     name: "CCTV and Security Camera Installation",
     short: "CCTV Installation",
+    quoteService: "CCTV Installation",
     keywords: ["cctv", "camera", "nvr", "cameras"],
     eyebrow: "CCTV designed around your property",
     heading: "CCTV Installation Across Maryborough, Hervey Bay & Gympie",
@@ -72,7 +75,7 @@ const servicePages = [
     h2Benefits: "What a Well-Planned CCTV System Gives You",
     h2Scope: "Planning, Cabling and Handover for Your CCTV Install",
     h2Local: "CCTV Installers for Maryborough, Hervey Bay and Gympie",
-    h2Related: "Pair CCTV With Alarms, Access Control and Connectivity",
+    h2Related: "Pair CCTV With 4G Cameras, Alarms and Wireless Links",
     h2Cta: "Get a CCTV Quote for Your Property",
     benefits: [
       ["Clear evidence", "High-resolution cameras, night vision and correctly planned viewing angles help capture usable footage rather than simply adding more cameras."],
@@ -91,8 +94,70 @@ const servicePages = [
     questions: [
       ["How many security cameras does my property need?", "It depends on entrances, blind spots, lighting and the evidence you need to capture. We assess the property first and recommend coverage rather than selling a fixed camera count."],
       ["Can I view my CCTV from my phone in Maryborough, Hervey Bay or Gympie?", "Yes. Compatible systems provide live viewing, playback and alerts through a phone app on your own device, over wifi or mobile data. We set it up and explain the controls during handover."],
-      ["Do you install CCTV on rural properties around Gympie and the Fraser Coast?", "Yes. We assess sheds, gates, driveways and remote areas, including solar or point-to-point wireless options where conventional cabling is impractical."],
+      ["Do you install CCTV on rural properties around Gympie and the Fraser Coast?", "Yes. We assess sheds, gates, driveways and remote areas, and use 4G solar cameras or point-to-point wireless links where conventional cabling is impractical."],
       ["Can you upgrade an existing camera system?", "Often, yes. We inspect the recorder, cameras, cabling and network before recommending repair, expansion or replacement, and usually reuse cabling that is still sound."],
+    ],
+  },
+  {
+    slug: "4g-solar-cameras.html",
+    title: "4G & Solar Security Cameras | Maryborough, Hervey Bay, Gympie",
+    description:
+      "4G solar security cameras for farms, gates, sheds and building sites with no wifi or power. Installed in Maryborough, Hervey Bay and Gympie. Call 0416 945 872.",
+    name: "4G and Solar Security Camera Installation",
+    short: "4G Camera Installation",
+    quoteService: "4G / Solar Camera",
+    keywords: ["4g", "solar", "sim", "solguard", "sol guard"],
+    eyebrow: "No wifi or mains power needed",
+    heading: "4G Solar Security Cameras for Farms, Gates and Remote Sites",
+    intro:
+      "A 4G solar camera runs on its own solar panel and connects through the mobile network, so it works where there is no wifi, no internet and no power. Bannister Communications installs 4G security cameras across Maryborough, Hervey Bay, Gympie and the wider Fraser Coast for farm gates, machinery sheds, building sites, holiday homes, boat sheds and pump stations.",
+    image: "/assets/images/psa-solguard-360-4g-camera.webp",
+    imageAlt: "PSA Centrii SolGuard 360 4G solar pan and tilt security camera",
+    h2Benefits: "Why 4G Solar Cameras Suit Rural Fraser Coast Properties",
+    h2Scope: "How We Install a 4G Solar Camera",
+    h2Local: "4G Camera Installers for Maryborough, Hervey Bay and Gympie",
+    h2Related: "Combine 4G Cameras With Wired CCTV and Wireless Links",
+    h2Cta: "Get a 4G Camera Quote",
+    benefits: [
+      ["Works almost anywhere", "If there is mobile coverage, the camera can send live view and alerts to your phone. No wifi, internet connection or trenching required."],
+      ["Solar powered", "A solar panel keeps the built-in battery topped up, so the camera keeps running without mains power or a cable back to the house."],
+      ["Deters as well as records", "A built-in siren, spotlight and two-way audio let you warn off intruders in real time instead of just watching the footage afterwards."],
+    ],
+    included: [
+      "Mobile signal test at the actual mounting point before we commit",
+      "Mounting on a pole, shed, fence or building with the solar panel angled for full sun",
+      "SIM and data activation, app setup on your phone and alert zones",
+      "Human and vehicle detection tuned to cut false alerts from animals and trees",
+      "Recording to microSD card or cloud, set up the way you want to review footage",
+      "Handover covering live view, pan and tilt, playback, siren and two-way talk",
+    ],
+    feature: {
+      eyebrow: "Featured camera",
+      title: "PSA Centrii SolGuard 360° 4G PT Camera",
+      code: "CENSLPTCAM-4G",
+      image: "/assets/images/psa-solguard-360-4g-camera.webp",
+      imageAlt: "PSA Centrii SolGuard 360 4G camera with solar panel and twin antennas",
+      intro:
+        "Our go-to camera for remote sites. It pans and tilts to cover a whole yard, gate or laydown area from one position, and runs on its own solar panel and battery.",
+      specs: [
+        ["Connection", "4G on the Telstra, Optus and Vodafone networks. No wifi required."],
+        ["Video", "2K+ (2560 × 1440) with colour night vision up to 10 m"],
+        ["Coverage", "355° pan, 70° tilt, 6x digital zoom and motion tracking"],
+        ["Smart detection", "Human and vehicle detection with custom activity zones"],
+        ["Deterrence", "Built-in siren and spotlight, plus two-way audio"],
+        ["Power", "Built-in 9,200 mAh battery charged by a 5 W solar panel"],
+        ["Storage", "microSD card up to 256 GB, or cloud recording"],
+        ["Weather rating", "IP65, rated for -20°C to 50°C"],
+      ],
+      note:
+        "The first 30 days of 4G data are included. After that the camera runs on a CloudSIM data subscription, and we explain the plan options before you buy.",
+    },
+    questions: [
+      ["Do 4G security cameras need wifi or internet?", "No. A 4G camera has its own SIM and connects through the mobile network, so it works at a farm gate, building site or shed with no internet connection at all."],
+      ["Are there ongoing costs with a 4G camera?", "Yes, a small one. The camera needs a mobile data plan to send video to your phone. The PSA SolGuard 4G includes the first 30 days of data, then runs on a CloudSIM subscription. We go through the options before installing."],
+      ["What if mobile coverage is weak at my property?", "We test the signal at the mounting point first. If coverage is marginal we look at a better position, or link a standard camera back to the house with a point-to-point wireless link instead."],
+      ["Will a solar camera keep running through cloudy weather?", "The battery carries the camera through nights and overcast days, and the panel recharges it when the sun returns. We angle the panel for the most sun and avoid shaded spots, which matters most in winter."],
+      ["Can I put a 4G camera on a building site in Hervey Bay or Gympie?", "Yes. 4G solar cameras suit building sites, vacant blocks and temporary sites because they need no power or internet and can be moved when the job finishes."],
     ],
   },
   {
@@ -102,6 +167,7 @@ const servicePages = [
       "Alarm system installation for Maryborough, Hervey Bay and Gympie homes and businesses. Wireless sensors and smartphone control. Call 0416 945 872.",
     name: "Alarm System Installation",
     short: "Alarm Installation",
+    quoteService: "Alarm Systems",
     keywords: ["alarm", "sensor", "siren", "pir", "keypad"],
     eyebrow: "Detection that fits the way you use the property",
     heading: "Alarm System Installation for Fraser Coast Homes & Businesses",
@@ -135,84 +201,160 @@ const servicePages = [
     ],
   },
   {
-    slug: "starlink-wireless.html",
-    title: "Starlink Installer Maryborough & Fraser Coast | Bannister",
+    slug: "cctv-maintenance.html",
+    title: "CCTV Maintenance & Servicing | Maryborough & Hervey Bay",
     description:
-      "Starlink setup and point-to-point wireless links for Maryborough, Hervey Bay and Gympie homes, farms and rural businesses. Call 0416 945 872.",
-    name: "Starlink and Point-to-Point Wireless Installation",
-    short: "Starlink & Wireless Setup",
-    keywords: ["starlink", "wireless", "point-to-point", "link", "dish", "internet"],
-    eyebrow: "Connectivity beyond the main building",
-    heading: "Starlink & Point-to-Point Wireless for Rural Fraser Coast Properties",
+      "CCTV maintenance, servicing and repairs for Fraser Coast businesses and homes. Health checks, cleaning, firmware and fault finding. Call 0416 945 872.",
+    name: "CCTV Maintenance and Servicing",
+    short: "CCTV Servicing",
+    quoteService: "Maintenance/Upgrades",
+    keywords: ["maintenance", "service", "repair", "upgrade", "firmware"],
+    eyebrow: "Footage you can rely on when you need it",
+    heading: "CCTV Maintenance, Servicing & Repairs on the Fraser Coast",
     intro:
-      "Bannister Communications helps rural homes, farms and businesses around Maryborough, Hervey Bay and Gympie position and connect Starlink equipment and extend networks between buildings. We assess obstructions, mounting, cable routes, power and line of sight before recommending a practical setup.",
-    image: "/assets/images/Cabling.jpeg",
-    imageAlt: "Neatly installed communications and network cabling",
-    h2Benefits: "Why Placement and Cabling Decide Whether Starlink Works",
-    h2Scope: "Setting Up Starlink and Wireless Links on a Rural Block",
-    h2Local: "Starlink and Wireless Installers Serving Gympie, Maryborough and Hervey Bay",
-    h2Related: "Connect Cameras and Networks to Your New Link",
-    h2Cta: "Get a Starlink or Wireless Link Quote",
+      "Most CCTV problems are found at the worst possible time: right after an incident, when a camera turns out to be fogged, misaligned or not recording. Bannister Communications services, repairs and upgrades CCTV systems for businesses, schools, body corporates and homes across Maryborough, Hervey Bay and Gympie, including systems we did not install.",
+    image: "/assets/images/guardian.jpg",
+    imageAlt: "PSA Guardian camera checked during a CCTV maintenance visit",
+    h2Benefits: "Why Regular CCTV Maintenance Matters for Fraser Coast Businesses",
+    h2Scope: "What a CCTV Service Visit Covers",
+    h2Local: "CCTV Servicing in Maryborough, Hervey Bay and Gympie",
+    h2Related: "Upgrade, Expand or Add Deterrence",
+    h2Cta: "Book a CCTV Service",
     benefits: [
-      ["Better placement", "A clear view of the sky, secure mounting and a sensible cable route are worked out before Starlink equipment goes up."],
-      ["Building-to-building links", "Point-to-point wireless links can connect a house, shed, office, gate or workshop without trenching a data cable across the whole property."],
-      ["One connected system", "We plan the link alongside wifi, data cabling, cameras and other networked equipment so each part works together."],
+      ["Recording you can trust", "We confirm every camera is recording, retention is long enough and footage can actually be exported when police or insurers ask for it."],
+      ["A clear picture, day and night", "Salt air, dust, spider webs and sun damage degrade lenses and housings. Cleaning and re-aiming restores usable images."],
+      ["Fewer surprises", "Failing hard drives, old firmware and tired power supplies are picked up before they cause a gap in footage."],
     ],
     included: [
-      "Site and obstruction assessment",
-      "Starlink dish position and mounting",
-      "Weatherproof cable routing and equipment connection",
-      "Point-to-point wireless link planning between buildings",
-      "Line-of-sight, network and performance testing",
-      "Connection of sheds, offices, gates and remote camera locations",
+      "Check every camera is online, recording and on the right schedule",
+      "Clean lenses and housings, and check seals, brackets and cable entries",
+      "Re-aim cameras and adjust detection zones and night settings",
+      "Test recorder hard drive health and recording retention",
+      "Update recorder and camera firmware and review passwords",
+      "Test remote viewing, alerts and footage export",
+      "Written summary of faults found and recommended fixes",
+    ],
+    extra: `
+      <section class="detail-benefits">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">For businesses</p>
+            <h2>Scheduled CCTV Maintenance for Fraser Coast Businesses</h2>
+            <p>Shops, schools, body corporates, yards and offices can book regular service visits so the system is checked before it is needed, not after. We work out a schedule that suits the site, whether that is yearly, six-monthly or quarterly for coastal and high-risk sites.</p>
+          </div>
+          <div class="detail-card-grid">
+            <article class="detail-card">
+              <h3>Free CCTV maintenance checklist</h3>
+              <p>Want to keep an eye on things between visits? Our checklist covers the quick checks any business can do in ten minutes.</p>
+              <a href="/blog/cctv-maintenance-checklist-small-businesses/">Read the CCTV maintenance checklist</a>
+            </article>
+            <article class="detail-card">
+              <h3>Any brand, any installer</h3>
+              <p>We service Hikvision, HiLook, PSA Centrii and most other brands, and will tell you honestly whether a system is worth repairing or due for an upgrade.</p>
+              <a href="/cctv-installation.html">See CCTV upgrades and installs</a>
+            </article>
+            <article class="detail-card">
+              <h3>Fault finding and repairs</h3>
+              <p>Cameras offline, recorder beeping or app not connecting? We diagnose the actual cause before replacing anything.</p>
+              <a href="/contact.html?service=Maintenance%2FUpgrades" data-track="quote_click" data-track-label="maintenance_fault">Report a fault</a>
+            </article>
+          </div>
+        </div>
+      </section>`,
+    questions: [
+      ["How often should CCTV be serviced?", "For most businesses a service every 6 to 12 months is sensible. Sites near the water, dusty yards and systems that matter for insurance benefit from more frequent checks. We can set up a regular schedule."],
+      ["Do you service CCTV systems installed by someone else?", "Yes. We service most brands, including Hikvision, HiLook and PSA Centrii, and will tell you honestly whether a system is worth repairing."],
+      ["My cameras have stopped recording. Can you help?", "Yes. Common causes are a failed hard drive, a power supply fault, a network change or a firmware issue. We find the cause before replacing anything."],
+      ["Is there a CCTV maintenance checklist I can use myself?", "Yes. Our free CCTV maintenance checklist for small businesses covers the basic checks you can do yourself between professional service visits."],
+    ],
+  },
+  {
+    slug: "point-to-point-wireless.html",
+    title: "Point-to-Point Wireless Links | Maryborough & Fraser Coast",
+    description:
+      "Point-to-point wireless links connecting sheds, workshops, gates and second buildings to your network. Fraser Coast and Gympie installer. Call 0416 945 872.",
+    name: "Point-to-Point Wireless Link Installation",
+    short: "Wireless Link Installation",
+    quoteService: "Point-to-Point Wireless Link",
+    keywords: ["wireless", "point-to-point", "link", "bridge"],
+    eyebrow: "Network where the cable can't go",
+    heading: "Point-to-Point Wireless Links for Fraser Coast & Gympie Properties",
+    intro:
+      "A point-to-point wireless link is a pair of outdoor radios that beam your network from one building to another. Bannister Communications installs Hikvision wireless bridges across Maryborough, Hervey Bay and Gympie to connect sheds, workshops, granny flats, gates and remote cameras without trenching a cable across the property.",
+    image: "/assets/images/hikvision-point-to-point-wireless-bridge.webp",
+    imageAlt: "Pair of Hikvision outdoor point-to-point wireless bridge radios",
+    h2Benefits: "Why a Wireless Link Beats Trenching Cable",
+    h2Scope: "Planning and Aligning a Wireless Link on Your Property",
+    h2Local: "Wireless Link Installers for Maryborough, Hervey Bay and Gympie",
+    h2Related: "Put Cameras and Network Gear at the Far End",
+    h2Cta: "Get a Wireless Link Quote",
+    benefits: [
+      ["No trenching", "A link can span a paddock, driveway or car park without digging up concrete, lawns or roads to lay cable."],
+      ["CCTV at the far end", "Cameras on a shed, gate or yard send footage back to the recorder in the house or office, so everything lives in one app."],
+      ["Stable and dedicated", "Correctly aligned outdoor bridges give a dedicated connection instead of stretching home wifi well past its limits."],
+    ],
+    included: [
+      "Line-of-sight check between both ends, including trees and rooflines",
+      "Hikvision outdoor wireless bridges and mounting hardware",
+      "Weatherproof cabling and PoE power at each end",
+      "Alignment and throughput testing",
+      "Network setup so cameras, wifi and devices work at the far building",
+      "Links for sheds, granny flats, workshops, gates, pumps and site offices",
     ],
     questions: [
-      ["Where should a Starlink dish be installed?", "It needs a clear view of the sky and a secure position with a workable cable path. We assess the property rather than assuming the roof is automatically the best location."],
-      ["Can you connect internet from my Gympie house to a shed or second dwelling?", "Often, yes. A point-to-point wireless link can bridge two buildings when there is suitable line of sight, power and mounting at both ends."],
-      ["Does a wireless link replace the wifi inside the building?", "The link carries the network between locations. Each building may still need an access point or wired network to give useful coverage inside and around it."],
-      ["Do you supply Starlink internet plans?", "No. Starlink service and account arrangements stay with Starlink. We handle the physical setup, positioning, cabling and local network connection."],
+      ["How far can a point-to-point wireless link reach?", "It depends on the radios and a clear line of sight between the two ends. Short links across a yard or car park are straightforward, and with the right equipment a link can run for several kilometres. We check the path before quoting."],
+      ["Can I get internet from my Gympie house to a shed or granny flat?", "Yes, as long as there is a clear line of sight and power at both ends. The link carries your existing internet connection to the second building, where we can add wifi or network points."],
+      ["Can a wireless link carry CCTV footage?", "Yes, and it is one of the most common uses. Cameras at a gate, yard or shed send footage across the link to the recorder, so you view everything in one app."],
+      ["Do you install Starlink or supply internet plans?", "No. We don't install Starlink or sell internet services. A wireless link extends the connection you already have to another building on your property."],
     ],
   },
   {
     slug: "data-cabling-antennas.html",
-    title: "Data Cabling & TV Antennas Maryborough | Bannister",
+    title: "TV Antenna Installation & Data Cabling | Maryborough & Hervey Bay",
     description:
-      "Data cabling, network points and TV antenna installation across Maryborough, Hervey Bay and Gympie. Tidy, tested connections. Call 0416 945 872.",
-    name: "Data Cabling and TV Antenna Installation",
+      "TV antenna installation, data cabling and network points across Maryborough, Hervey Bay and Gympie. Tidy, tested connections. Call 0416 945 872.",
+    name: "TV Antenna and Data Cabling Installation",
     short: "Cabling & Antenna Work",
+    quoteService: "TV and Antenna Installation",
     keywords: ["cabling", "cat6", "cat 6", "antenna", "network point", "data point", "tv"],
-    eyebrow: "Reliable connections, neatly installed",
-    heading: "Data Cabling & TV Antenna Installation in Maryborough",
+    eyebrow: "Reliable connections, every time",
+    heading: "TV Antenna Installation & Data Cabling in Maryborough and Hervey Bay",
     intro:
-      "Bannister Communications installs and troubleshoots data cabling, network points and TV antenna systems across Maryborough, Hervey Bay and Gympie. We diagnose the connection first, plan a tidy route and test the result before handover.",
-    image: "/assets/images/Cat6StockImage.jpeg",
-    imageAlt: "Cat 6 data cabling used for home and business networks",
+      "Bannister Communications installs and troubleshoots TV antennas, data cabling and network points across Maryborough, Hervey Bay and Gympie. We diagnose the connection first, plan a tidy route and test the result before handover.",
+    image: "/assets/images/tv-antenna-data-cabling.webp",
+    imageAlt: "TV antenna installation and data cabling by Bannister Communications",
     h2Benefits: "What Tidy, Tested Cabling and Antennas Give You",
     h2Scope: "Planning Cable Routes and Antenna Work in Older Homes",
-    h2Local: "Cabling and Antenna Installers for Maryborough, Hervey Bay and Gympie",
+    h2Local: "Antenna and Cabling Installers for Maryborough, Hervey Bay and Gympie",
     h2Related: "Cabling That Supports Your Cameras and Network",
-    h2Cta: "Get a Cabling or Antenna Quote",
+    h2Cta: "Get a TV Antenna or Cabling Quote",
     benefits: [
+      ["Clearer TV reception", "Antenna alignment, outlets, cabling and signal levels are assessed so the real cause of pixelating or missing channels gets fixed."],
       ["Dependable wired networks", "Cat 6 cabling and correctly positioned network points give offices, cameras, access points and connected equipment a stable foundation."],
-      ["Clearer TV reception", "Antenna alignment, outlets, cabling and signal conditions are assessed so the real cause of reception problems can be addressed."],
-      ["Tidy practical work", "Cable routes and equipment positions are planned around how the building is used, with connections tested before completion."],
+      ["Tidy practical work", "Cable routes and equipment positions are planned around how the building is used, with every connection tested before completion."],
     ],
     included: [
-      "Cat 6 data cabling and network points",
-      "Cabling for cameras, access points and communications equipment",
       "TV antenna installation, alignment and fault finding",
       "Additional TV outlets and cable replacement",
+      "Cat 6 data cabling and network points",
+      "Cabling for cameras, access points and communications equipment",
       "Home, commercial and rural network improvements",
       "Testing and clear labelling where appropriate",
     ],
     questions: [
+      ["Why is my TV picture pixelating in Maryborough or Hervey Bay?", "Possible causes include antenna alignment, damaged cabling, weak or excessive signal levels, poor connections or local interference. Testing identifies the actual fault."],
+      ["Can you add another TV point?", "Yes. We run new coaxial cable to the room, fit the outlet and check the signal level so the extra TV gets a clean picture."],
       ["Is wired data cabling better than wifi?", "They solve different problems. Wired connections give fixed equipment a stable backbone, while wifi gives mobility. Most good networks use both."],
       ["Can you add a network point for a camera or access point?", "Yes. We assess the cable route and connection requirements for cameras, wireless access points and other network equipment."],
-      ["Why is my TV picture pixelating in Maryborough or Hervey Bay?", "Possible causes include antenna alignment, damaged cabling, weak or excessive signal levels, poor connections or local interference. Testing identifies the actual fault."],
-      ["Do you work on rural properties around Gympie?", "Yes. We service rural and semi-rural properties and can combine cabling with wireless links where buildings are spread across the site."],
     ],
   },
 ];
+
+/** Old URLs that now live somewhere else. Each gets a noindex redirect stub in
+ * the build; the real 301 lives in infra/cloudfront-redirects.js. */
+const movedPages = {
+  "starlink-wireless.html": "/point-to-point-wireless.html",
+};
 
 /* =============================================================== towns */
 
@@ -224,11 +366,11 @@ const townPages = [
     distance: "",
     title: "Security Systems & CCTV Maryborough | Local Installer",
     metaDescription:
-      "Maryborough CCTV, alarm, Starlink and cabling installation from a local, licensed installer with 25+ years' experience. Free quotes — call 0416 945 872.",
+      "Maryborough CCTV, alarm, 4G camera and data cabling installation from a local, licensed installer with 25+ years' experience. Call 0416 945 872.",
     h1: "CCTV, Alarms & Security Systems in Maryborough",
     image: "/assets/images/home-safety-connected.webp",
     lead:
-      "Maryborough is home for Bannister Communications. Craig Bannister has lived and worked here for more than 25 years, and most weeks the van never leaves the Fraser Coast. We install and maintain CCTV, alarm systems, Starlink and point-to-point wireless, data cabling and TV antennas for Maryborough homes, businesses, sheds and rural blocks — with the short response times and after-install support that only a local installer can give.",
+      "Maryborough is home for Bannister Communications. Craig Bannister has lived and worked here for more than 25 years, and most weeks the van never leaves the Fraser Coast. We install and maintain CCTV, alarm systems, 4G solar cameras, point-to-point wireless, data cabling and TV antennas for Maryborough homes, businesses, sheds and rural blocks — with the short response times and after-install support that only a local installer can give.",
     suburbs: [
       "Maryborough CBD", "Granville", "Tinana", "Maryborough West", "Aldershot", "Oakhurst",
       "Bidwill", "St Helens", "Tiaro", "Howard", "Torbanlea", "Bauple",
@@ -240,7 +382,7 @@ const townPages = [
       ["Heritage homes and older wiring",
         "Maryborough has one of the best-preserved 19th-century streetscapes in Queensland, and a lot of our residential work is in genuine Queenslanders and post-war homes around the CBD, Granville and Tinana. Older homes mean tight roof spaces, brittle wiring, VJ walls you do not want to cut into, and switchboards that predate modern safety switches. We route cameras and sensors with as little disruption to the building fabric as possible, use existing cavities and eaves lines, and flag anything electrical that a licensed electrician should look at before we go further."],
       ["Rural blocks, sheds and second dwellings",
-        "Plenty of Maryborough addresses come with acreage, a machinery shed, a granny flat or a pump a long way from the house. Those jobs are about distance and power — getting a reliable connection, and where needed footage, back to the house without trenching hundreds of metres of cable. Point-to-point wireless links, solar cameras and a properly planned network make it work."],
+        "Plenty of Maryborough addresses come with acreage, a machinery shed, a granny flat or a pump a long way from the house. Those jobs are about distance and power — getting a reliable connection, and where needed footage, back to the house without trenching hundreds of metres of cable. Point-to-point wireless links, 4G solar cameras and a properly planned network make it work."],
       ["Industrial estate and highway businesses",
         "We look after businesses in the Maryborough industrial area and along the Bruce Highway — yards, workshops, transport depots and retail. Commercial jobs need coverage of gates, loading areas and till points, footage that holds up if it is ever needed for an insurance claim or police, and often access control so you know who opened up."],
     ],
@@ -256,13 +398,13 @@ const townPages = [
     name: "Hervey Bay",
     region: "the Fraser Coast",
     distance: "about 35 minutes from our Maryborough base",
-    title: "Security Cameras Hervey Bay | CCTV & Alarm Installation",
+    title: "Security Cameras & Security Systems Hervey Bay | CCTV Installer",
     metaDescription:
-      "Security camera and CCTV installation in Hervey Bay for homes, businesses, holiday lets and body corporates. Alarms and cabling too. Call 0416 945 872.",
-    h1: "Security Camera & CCTV Installation in Hervey Bay",
+      "Security cameras, CCTV and security systems installed in Hervey Bay for homes, businesses, schools and body corporates. Free quotes. Call 0416 945 872.",
+    h1: "Security Cameras, CCTV & Security Systems in Hervey Bay",
     image: "/assets/images/home-safety-connected.webp",
     lead:
-      "Bannister Communications installs and services CCTV, alarm systems, and Starlink and wireless connectivity for homes and businesses right across Hervey Bay. Craig Bannister is based in Maryborough, about 35 minutes from the Esplanade, and has worked on Fraser Coast properties for more than 25 years. Every job is quoted and designed around your property — the entry points that matter, the way you want to review footage, and the conditions the equipment has to survive close to the water.",
+      "Bannister Communications installs and services security cameras, CCTV, alarm systems and 4G solar cameras for homes, businesses and schools right across Hervey Bay. Craig Bannister is based in Maryborough, about 35 minutes from the Esplanade, and has worked on Fraser Coast properties for more than 25 years. Every job is quoted and designed around your property — the entry points that matter, the way you want to review footage, and the conditions the equipment has to survive close to the water.",
     suburbs: [
       "Pialba", "Scarness", "Torquay", "Urangan", "Point Vernon", "Urraween", "Kawungan",
       "Wondunna", "Eli Waters", "Craignish", "Dundowran Beach", "Booral", "River Heads",
@@ -276,13 +418,15 @@ const townPages = [
         "Hervey Bay's sea air is hard on hardware. Camera housings, screws, brackets and cable glands that would last a decade inland can pit and seize within a couple of years a few streets back from the water in Torquay, Scarness, Point Vernon and Urangan. We specify marine-grade or powder-coated housings, stainless fixings and properly sealed cable entries for coastal installs, and we run through a simple wipe-down routine at handover so the cameras keep a clear picture."],
       ["Holiday lets and body corporate properties",
         "A large share of Hervey Bay housing is holiday rental, unit blocks and body-corporate managed. Those jobs have their own requirements — common-property coverage that respects unit privacy, footage access for a manager who is not on site, and systems a cleaner or caretaker can arm without a training session. We have set up shared and multi-tenant systems around Urangan and Torquay and can work with your body corporate or letting agent."],
+      ["Businesses, schools and commercial sites",
+        "Hervey Bay's shops, offices, workshops, schools and clubs need more than a few cameras on the eaves. Commercial security systems cover car parks, loading areas, tills and entrances, keep footage long enough for insurers and police, and often pair cameras with an alarm or active deterrence. We design commercial systems around how the site actually runs and can schedule regular maintenance visits so the system is checked before it is needed."],
       ["A phone-first, retiree-friendly setup",
         "Many of our Hervey Bay customers are retired and want one thing above all: open an app, see the front door, the caravan or the garage, wherever they are. We set the app up on your device, not just ours, show you how live view, playback and alerts work, and leave written notes. If someone changes it later, you can still call us."],
     ],
     servicesHeading: "Security & Communications Services in Hervey Bay",
     wiredWirelessQ: "Wired or wireless cameras for a coastal Hervey Bay property?",
     wiredWirelessA:
-      "Close to the water we lean wired wherever the cable run is practical — a wired camera has no battery to fail, and a sealed cable entry keeps salt air out of the electronics. Wireless and solar cameras still have their place for a back fence, a jetty or a spot with no power, and we will tell you honestly which parts of your property suit which.",
+      "Close to the water we lean wired wherever the cable run is practical — a wired camera has no battery to fail, and a sealed cable entry keeps salt air out of the electronics. Wireless and 4G solar cameras still have their place for a back fence, a boat shed or a spot with no power, and we will tell you honestly which parts of your property suit which.",
     projectKeyword: null,
     faqExtra: [],
   },
@@ -293,11 +437,11 @@ const townPages = [
     distance: "about an hour south of our Maryborough base",
     title: "Security Systems Gympie | CCTV & Camera Installation",
     metaDescription:
-      "CCTV, alarm, Starlink and camera installation for Gympie homes, farms and acreage — from the CBD to the Mary Valley and Cooloola coast. Call 0416 945 872.",
+      "CCTV, alarm, 4G solar camera and security system installation for Gympie homes, farms and acreage, from the CBD to the Mary Valley. Call 0416 945 872.",
     h1: "CCTV & Security Camera Installation in Gympie",
     image: "/assets/images/home-safety-connected.webp",
     lead:
-      "Gympie is regular territory for Bannister Communications — about an hour south of our Maryborough base. We install CCTV, alarm systems, Starlink and point-to-point wireless, and data and antenna cabling for Gympie homes, businesses, farms and acreage properties, from the CBD and Southside out to the Mary Valley and the Cooloola coast.",
+      "Gympie is regular territory for Bannister Communications — about an hour south of our Maryborough base. We install CCTV, alarm systems, 4G solar cameras, point-to-point wireless links, and data and antenna cabling for Gympie homes, businesses, farms and acreage properties, from the CBD and Southside out to the Mary Valley and the Cooloola coast.",
     suburbs: [
       "Gympie CBD", "Southside", "Jones Hill", "Monkland", "Victory Heights", "The Palms",
       "Pie Creek", "Widgee", "Kandanga", "Imbil", "Tin Can Bay", "Rainbow Beach",
@@ -308,18 +452,18 @@ const townPages = [
     considerationsHeading: "What to Think About for a Gympie Installation",
     considerations: [
       ["Acreage and distance from town",
-        "A lot of Gympie properties are on acreage where the front gate is a few hundred metres from the house and the nearest neighbour is further still. That changes the job — the priority is usually the driveway entrance, the shed and the house approach, and the challenge is getting power and a signal to a camera that far out. We use solar cameras, point-to-point wireless links and long-range planning so you can see the gate from the kitchen."],
+        "A lot of Gympie properties are on acreage where the front gate is a few hundred metres from the house and the nearest neighbour is further still. That changes the job — the priority is usually the driveway entrance, the shed and the house approach, and the challenge is getting power and a signal to a camera that far out. We use 4G solar cameras, point-to-point wireless links and long-range planning so you can see the gate from the kitchen."],
       ["Flood-prone low areas",
         "Parts of Gympie — the CBD, around Kidd Bridge, the low spots along the Mary River — flood, and they flood fast. We mount recorders and power supplies well above known flood heights, keep cabling out of the areas that go under first, and can set a system up so footage is held off-site rather than only on a box that might not survive."],
       ["Farm sheds, fuel and equipment theft",
         "Rural theft — diesel, tools, quad bikes, stock — is why a lot of Gympie farmers call us. Those jobs are about the shed, the fuel tank and the tracks onto the property, usually with no mains power nearby. Active-deterrence cameras that trigger a light and a spoken warning, combined with solar power and a wireless link back to the house, do more than a camera that only records."],
-      ["Starlink where NBN does not reach",
-        "Beyond the Gympie town edge, fixed internet gets patchy or disappears. If your property cannot get a usable NBN or fixed-line connection, Starlink is often the practical answer — we position and mount the dish for a clear view of the sky, run weatherproof cabling and set up the network so it also carries your cameras and phones."],
+      ["4G cameras where there is no internet",
+        "Beyond the Gympie town edge, fixed internet gets patchy or disappears, and plenty of sheds, dams and back gates have no connection at all. A 4G solar camera has its own SIM and solar panel, so it sends alerts and live view to your phone from almost anywhere with mobile coverage. We test the signal at the mounting point before we install."],
     ],
     servicesHeading: "Security & Communications Services in Gympie",
     wiredWirelessQ: "Wired, wireless or solar cameras for a rural Gympie property?",
     wiredWirelessA:
-      "On acreage it is usually a mix. We run wired cameras around the house and shed where there is power and a workable cable path, and use solar cameras with a point-to-point wireless link for the front gate, a back paddock or a second shed with no mains power. The right combination depends on distance, tree cover and where you actually need to see.",
+      "On acreage it is usually a mix. We run wired cameras around the house and shed where there is power and a workable cable path, and use 4G solar cameras or a point-to-point wireless link for the front gate, a back paddock or a second shed with no mains power. The right combination depends on distance, tree cover and where you actually need to see.",
     projectKeyword: null,
     faqExtra: [],
   },
@@ -435,6 +579,7 @@ function layout({ title, description, canonical, image, type = "website", curren
   <link rel="stylesheet" href="${site.css}">
   ${localBusinessLd()}
   ${schema}
+  ${analyticsHead()}
 </head>
 <body>
   ${navHtml(current)}
@@ -503,6 +648,75 @@ function relatedServiceLinks(currentSlug) {
     .join("");
 }
 
+function quoteHref(service) {
+  return service ? `/contact.html?service=${encodeURIComponent(service)}` : "/contact.html";
+}
+
+/** Two-column hero used by service and town pages: copy + CTAs left, image right. */
+function splitHero({ eyebrow, heading, subtitle, image, imageAlt, quoteLabel, quoteService, trackLabel }) {
+  return `
+      <section class="page-hero hero-split">
+        <div class="container hero-split__grid">
+          <div class="hero-split__copy">
+            <p class="eyebrow">${escapeHtml(eyebrow)}</p>
+            <h1>${escapeHtml(heading)}</h1>
+            <p class="hero-subtitle">${escapeHtml(subtitle)}</p>
+            <div class="cta-buttons">
+              <a href="${quoteHref(quoteService)}" class="btn btn-primary" data-track="quote_click" data-track-label="${escapeHtml(trackLabel)}_hero">${escapeHtml(quoteLabel)}</a>
+              <a href="${site.phoneHref}" class="btn btn-secondary" data-track="call_click" data-track-label="${escapeHtml(trackLabel)}_hero">Call ${site.phone}</a>
+            </div>
+            <ul class="hero-points">
+              <li>Free, itemised quotes</li>
+              <li>Licensed and insured, #${site.licence}</li>
+              <li>Local to the Fraser Coast for 25+ years</li>
+            </ul>
+          </div>
+          <figure class="hero-split__media">
+            <img src="${image}" alt="${escapeHtml(imageAlt)}" width="640" height="440" loading="eager" fetchpriority="high">
+          </figure>
+        </div>
+      </section>`;
+}
+
+function ctaSection({ heading, copy, quoteService, trackLabel }) {
+  return `
+      <section class="cta-section">
+        <div class="container cta-section__inner">
+          <div>
+            <h2>${escapeHtml(heading)}</h2>
+            <p>${escapeHtml(copy)}</p>
+          </div>
+          <div class="cta-buttons">
+            <a href="${quoteHref(quoteService)}" class="btn btn-primary" data-track="quote_click" data-track-label="${escapeHtml(trackLabel)}_footer_cta">Request a Free Quote</a>
+            <a href="${site.phoneHref}" class="btn btn-secondary" data-track="call_click" data-track-label="${escapeHtml(trackLabel)}_footer_cta">Call ${site.phone}</a>
+          </div>
+        </div>
+      </section>`;
+}
+
+function featureSection(feature) {
+  if (!feature) return "";
+  const specs = feature.specs
+    .map(([label, value]) => `<div class="spec-row"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`)
+    .join("");
+  return `
+      <section class="product-spotlight">
+        <div class="container product-spotlight__grid">
+          <figure class="product-spotlight__media">
+            <img src="${feature.image}" alt="${escapeHtml(feature.imageAlt)}" width="540" height="392" loading="lazy" decoding="async">
+          </figure>
+          <div>
+            <p class="eyebrow">${escapeHtml(feature.eyebrow)}</p>
+            <h2>${escapeHtml(feature.title)}</h2>
+            <p class="product-spotlight__code">Model ${escapeHtml(feature.code)}</p>
+            <p>${escapeHtml(feature.intro)}</p>
+            <dl class="spec-list">${specs}</dl>
+            ${feature.note ? `<p class="product-spotlight__note">${escapeHtml(feature.note)}</p>` : ""}
+          </div>
+        </div>
+      </section>`;
+}
+
 function renderServicePage(page) {
   const benefitCards = page.benefits
     .map(
@@ -517,12 +731,13 @@ function renderServicePage(page) {
   const questions = page.questions
     .map(
       ([question, answer]) => `
-        <article class="faq-item">
-          <h3>${escapeHtml(question)}</h3>
+        <details class="faq-item">
+          <summary><h3>${escapeHtml(question)}</h3></summary>
           <p>${escapeHtml(answer)}</p>
-        </article>`,
+        </details>`,
     )
     .join("");
+  const track = page.slug.replace(/\.html$/, "");
 
   const hikvisionSection = page.hikvision
     ? `
@@ -578,27 +793,21 @@ function renderServicePage(page) {
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <div class="container"><a href="/">Home</a> / <a href="/services.html">Services</a> / <span>${escapeHtml(page.name)}</span></div>
       </nav>
-      <section class="page-hero service-detail-hero">
-        <div class="container">
-          <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>
-          <h1>${escapeHtml(page.heading)}</h1>
-          <p class="hero-subtitle">Based in Maryborough and serving Hervey Bay, Gympie and the wider Fraser Coast.</p>
-          <div class="cta-buttons">
-            <a href="/contact.html" class="btn btn-primary">Request a Quote</a>
-            <a href="${site.phoneHref}" class="btn btn-secondary">Call ${site.phone}</a>
-          </div>
-        </div>
-      </section>
+      ${splitHero({
+        eyebrow: page.eyebrow,
+        heading: page.heading,
+        subtitle: "Based in Maryborough and serving Hervey Bay, Gympie and the wider Fraser Coast.",
+        image: page.image,
+        imageAlt: page.imageAlt,
+        quoteLabel: "Request a Free Quote",
+        quoteService: page.quoteService,
+        trackLabel: track,
+      })}
       ${trustStripHtml()}
       <section class="detail-intro">
-        <div class="container detail-intro__grid">
-          <div>
-            <p class="detail-lead">${escapeHtml(page.intro)}</p>
-            <p>With more than 25 years of telecommunications and security experience, Bannister Communications focuses on suitable equipment, tidy workmanship and a handover you can understand.</p>
-          </div>
-          <figure class="detail-figure">
-            <img src="${page.image}" alt="${escapeHtml(page.imageAlt)}" width="640" height="420" loading="eager" fetchpriority="high">
-          </figure>
+        <div class="container detail-intro__single">
+          <p class="detail-lead">${escapeHtml(page.intro)}</p>
+          <p>With more than 25 years of telecommunications and security experience, Bannister Communications focuses on suitable equipment, tidy workmanship and a handover you can understand.</p>
         </div>
       </section>
       <section class="detail-benefits">
@@ -610,6 +819,7 @@ function renderServicePage(page) {
           <div class="detail-card-grid">${benefitCards}</div>
         </div>
       </section>
+      ${featureSection(page.feature)}
       <section class="detail-scope">
         <div class="container detail-scope__grid">
           <div>
@@ -626,10 +836,11 @@ function renderServicePage(page) {
               <li>Hikvision Australia Silver Partner 2026</li>
               <li>Residential, commercial and rural work</li>
             </ul>
-            <a href="/maryborough.html">View our Maryborough service area</a>
+            <a class="btn btn-primary" href="${quoteHref(page.quoteService)}" data-track="quote_click" data-track-label="${track}_proof_card">Get a free quote</a>
           </aside>
         </div>
       </section>
+      ${page.extra || ""}
       ${hikvisionSection}
       ${projectSection}
       ${townLinksBlock(page.h2Local)}
@@ -651,16 +862,12 @@ function renderServicePage(page) {
           <div class="related-service-grid">${relatedServiceLinks(page.slug)}</div>
         </div>
       </section>
-      <section class="cta-section">
-        <div class="container">
-          <h2>${escapeHtml(page.h2Cta)}</h2>
-          <p>Tell us about the property, location and result you need. We’ll help you work out the practical next step.</p>
-          <div class="cta-buttons">
-            <a href="/contact.html" class="btn btn-primary">Request a Quote</a>
-            <a href="${site.phoneHref}" class="btn btn-secondary">Call ${site.phone}</a>
-          </div>
-        </div>
-      </section>`,
+      ${ctaSection({
+        heading: page.h2Cta,
+        copy: "Tell us about the property, location and result you need. We'll help you work out the practical next step.",
+        quoteService: page.quoteService,
+        trackLabel: track,
+      })}`,
   });
 }
 
@@ -671,29 +878,43 @@ const TOWN_SERVICE_BLOCKS = [
     slug: "cctv-installation.html",
     h3: "CCTV & security cameras",
     copy: (t) =>
-      `HiLook, Hikvision and PSA Centrii cameras with NVR recording, smart human and vehicle detection and phone viewing, planned around the entry points and blind spots on your ${t} property. We assess lighting and camera angles on site rather than selling a fixed camera count, and we set up recording, playback and alerts before we leave.`,
+      `HiLook, Hikvision and PSA Centrii cameras with NVR recording, smart human and vehicle detection and phone viewing, planned around the entry points and blind spots on your ${t} property. We assess lighting and camera angles on site rather than selling a fixed camera count.`,
     anchor: "CCTV installation",
+  },
+  {
+    slug: "4g-solar-cameras.html",
+    h3: "4G & solar cameras",
+    copy: () =>
+      `Solar-powered 4G cameras with their own SIM for gates, sheds, building sites and anywhere without wifi or mains power. Pan and tilt, colour night vision, siren and two-way talk, with alerts straight to your phone.`,
+    anchor: "4G solar cameras",
   },
   {
     slug: "alarm-systems.html",
     h3: "Alarm systems",
     copy: () =>
-      `PSA Centrii wireless alarms with door, window and motion sensors, sirens and smartphone arming — matched to how you actually use the building so it is easy to live with. Wireless sensors suit existing and older homes where new cabling would mean cutting into walls and ceilings.`,
+      `PSA Centrii wireless alarms with door, window and motion sensors, sirens and smartphone arming, matched to how you actually use the building. Wireless sensors suit older homes where new cabling would mean cutting into walls.`,
     anchor: "alarm systems",
   },
   {
-    slug: "starlink-wireless.html",
-    h3: "Starlink & point-to-point wireless",
+    slug: "cctv-maintenance.html",
+    h3: "CCTV maintenance & repairs",
     copy: () =>
-      `Starlink dish positioning and setup, and point-to-point wireless links between the house, sheds, gates and second dwellings where trenching cable is not practical. We check line of sight, mounting and power at both ends before quoting, and set the network up so it also carries cameras and phones.`,
-    anchor: "Starlink and wireless links",
+      `Health checks, cleaning, re-aiming, firmware updates and fault finding for existing systems, including ones we did not install. Scheduled service visits available for businesses.`,
+    anchor: "CCTV maintenance",
+  },
+  {
+    slug: "point-to-point-wireless.html",
+    h3: "Point-to-point wireless",
+    copy: () =>
+      `Hikvision wireless bridges that carry your network and camera footage between the house, sheds, gates and second dwellings where trenching cable is not practical. We check line of sight and power at both ends before quoting.`,
+    anchor: "point-to-point wireless links",
   },
   {
     slug: "data-cabling-antennas.html",
-    h3: "Data cabling & TV antennas",
+    h3: "TV antennas & data cabling",
     copy: () =>
-      `Cat 6 data points, cabling for cameras and access points, and TV antenna installation, alignment and fault-finding — all tidily run, labelled where it helps, and tested before handover. We diagnose the actual cause of a reception or network fault rather than replacing parts on a guess.`,
-    anchor: "data cabling and TV antennas",
+      `TV antenna installation, alignment and fault finding, extra TV points, Cat 6 data points and cabling for cameras and access points, all tidily run and tested before handover.`,
+    anchor: "TV antennas and data cabling",
   },
 ];
 
@@ -732,8 +953,8 @@ function townFaq(town) {
       `They do different jobs. An alarm is about getting people out and getting a response when someone is somewhere they should not be. CCTV is about seeing what happened and identifying who. Most security-conscious ${town.name} homes end up with both, layered together — see our <a href="/alarm-systems.html">alarm systems</a> and <a href="/cctv-installation.html">CCTV installation</a> pages — and we can phase it if budget is tight.`,
     ],
     [
-      `Do you do access control and key fob systems for ${town.name} schools and businesses?`,
-      `Yes. We install Gate Keeper intercom and access control alongside CCTV and alarms — key-fob and keypad entry, door strikes and electric gates, and multi-user access with time restrictions — for schools, childcare, clubs and commercial sites.`,
+      `Can you put a camera somewhere with no power or internet?`,
+      `Yes. A <a href="/4g-solar-cameras.html">4G solar camera</a> has its own solar panel and SIM, so it works at a gate, shed or building site with no power or wifi. Where you would rather keep everything on one recorder, a <a href="/point-to-point-wireless.html">point-to-point wireless link</a> can carry footage back to the house.`,
     ],
     ...town.faqExtra,
   ];
@@ -748,7 +969,7 @@ function townSchema(town, faq) {
       name: `Security and Communications Installation in ${town.name}`,
       url: `${site.url}/${town.slug}`,
       description: town.metaDescription,
-      serviceType: "CCTV, alarm, Starlink and data cabling installation",
+      serviceType: "CCTV, security camera, alarm and 4G camera installation",
       areaServed: { "@type": "City", name: `${town.name}, Queensland` },
       provider: { "@id": `${site.url}/#business` },
     },
@@ -793,10 +1014,10 @@ function renderTownPage(town) {
   const faqItems = faq
     .map(
       ([q, a]) => `
-        <article class="faq-item">
-          <h3>${escapeHtml(q)}</h3>
+        <details class="faq-item">
+          <summary><h3>${escapeHtml(q)}</h3></summary>
           <p>${a}</p>
-        </article>`,
+        </details>`,
     )
     .join("");
 
@@ -813,26 +1034,20 @@ function renderTownPage(town) {
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <div class="container"><a href="/">Home</a> / <span>${escapeHtml(town.name)} services</span></div>
       </nav>
-      <section class="page-hero service-detail-hero">
-        <div class="container">
-          <p class="eyebrow">${escapeHtml(town.name)} security &amp; communications</p>
-          <h1>${escapeHtml(town.h1)}</h1>
-          <p class="hero-subtitle">CCTV, alarms, Starlink and cabling for ${escapeHtml(town.name)} homes and businesses${escapeHtml(distanceClause)}.</p>
-          <div class="cta-buttons">
-            <a href="/contact.html" class="btn btn-primary">Request a ${escapeHtml(town.name)} Quote</a>
-            <a href="${site.phoneHref}" class="btn btn-secondary">Call ${site.phone}</a>
-          </div>
-        </div>
-      </section>
+      ${splitHero({
+        eyebrow: `${town.name} security & communications`,
+        heading: town.h1,
+        subtitle: `Security cameras, CCTV, alarms and 4G cameras for ${town.name} homes and businesses${distanceClause}.`,
+        image: town.image,
+        imageAlt: `Home security equipment installed by Bannister Communications for ${town.name} properties`,
+        quoteLabel: `Request a ${town.name} Quote`,
+        quoteService: "",
+        trackLabel: town.slug.replace(/\.html$/, ""),
+      })}
       ${trustStripHtml()}
       <section class="detail-intro">
-        <div class="container detail-intro__grid">
-          <div>
-            <p class="detail-lead">${escapeHtml(town.lead)}</p>
-          </div>
-          <figure class="detail-figure">
-            <img src="${town.image}" alt="Home security equipment installed by Bannister Communications for ${escapeHtml(town.name)} properties" width="600" height="400" loading="eager" fetchpriority="high">
-          </figure>
+        <div class="container detail-intro__single">
+          <p class="detail-lead">${escapeHtml(town.lead)}</p>
         </div>
       </section>
       <section class="detail-benefits">
@@ -912,20 +1127,36 @@ function renderTownPage(town) {
           </div>
         </div>
       </section>
-      <section class="cta-section">
-        <div class="container">
-          <h2>Request a ${escapeHtml(town.name)} Quote</h2>
-          <p>Tell us what you want to protect or connect and we’ll recommend a practical next step. Free, itemised quotes.</p>
-          <div class="cta-buttons">
-            <a href="/contact.html" class="btn btn-primary">Request a Quote</a>
-            <a href="${site.phoneHref}" class="btn btn-secondary">Call ${site.phone}</a>
-          </div>
-        </div>
-      </section>`,
+      ${ctaSection({
+        heading: `Request a ${town.name} Quote`,
+        copy: "Tell us what you want to protect or connect and we'll recommend a practical next step. Free, itemised quotes.",
+        quoteService: "",
+        trackLabel: town.slug.replace(/\.html$/, ""),
+      })}`,
   });
 }
 
 /* ============================================================== write */
+
+/** Noindex page that forwards to `target`. A fallback for when the CloudFront
+ * 301 (infra/cloudfront-redirects.js) is not in place, so old links never 404. */
+function redirectStub(target) {
+  const abs = `${site.url}${target}`;
+  return `<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, follow">
+  <title>Page moved | ${site.name}</title>
+  <link rel="canonical" href="${abs}">
+  <meta http-equiv="refresh" content="0; url=${target}">
+</head>
+<body>
+  <p>This page has moved to <a href="${target}">${abs}</a>.</p>
+</body>
+</html>
+`;
+}
 
 function writeSeoPages() {
   for (const town of townPages) {
@@ -933,6 +1164,9 @@ function writeSeoPages() {
   }
   for (const page of servicePages) {
     fs.writeFileSync(path.join(outDir, page.slug), renderServicePage(page));
+  }
+  for (const [from, to] of Object.entries(movedPages)) {
+    fs.writeFileSync(path.join(outDir, from), redirectStub(to));
   }
 }
 
@@ -947,11 +1181,46 @@ function injectStaticPartials() {
 
 /* =============================================================== blog */
 
+/**
+ * Two CMS posts were published with mangled slugs ("untitl...", "untitled-pos").
+ * The build serves them at clean URLs and leaves a redirect stub at the old one.
+ * If the slug is later fixed in the CMS this map simply stops matching.
+ */
+const BLOG_SLUG_FIXES = {
+  "untitlcctv-camera-placement-where-should-security-cameras-be-installeded-post": "where-to-place-security-cameras",
+  "untitled-pos": "cctv-installation-cost",
+};
+
+function cleanTitle(value = "") {
+  // "UntitlCCTV Camera Placement..." -> "CCTV Camera Placement..."
+  return String(value).replace(/^untitl(?:ed)?(?:[\s-]*post)?\s*/i, "").trim();
+}
+
 function readPosts() {
   if (!fs.existsSync(dataPath)) return [];
   return JSON.parse(fs.readFileSync(dataPath, "utf8"))
     .filter((post) => post.status === "published")
+    .map((post) => {
+      const fixed = BLOG_SLUG_FIXES[post.slug];
+      const next = { ...post, title: cleanTitle(post.title) || post.title };
+      if (post.seoTitle) next.seoTitle = cleanTitle(post.seoTitle) || next.title;
+      if (fixed) {
+        next.oldSlug = post.slug;
+        next.slug = fixed;
+      }
+      return next;
+    })
     .sort((left, right) => new Date(right.date) - new Date(left.date));
+}
+
+/** Point each post's closing call to action at the most relevant service page. */
+function blogServiceLink(post) {
+  const text = `${post.slug} ${post.title} ${post.seoTitle || ""}`.toLowerCase();
+  if (/maint|checklist|storm|service/.test(text)) return ["/cctv-maintenance.html", "Book a CCTV service", "Maintenance/Upgrades"];
+  if (/solguard|sol guard|solar|4g/.test(text)) return ["/4g-solar-cameras.html", "See 4G & solar cameras", "4G / Solar Camera"];
+  if (/alarm/.test(text)) return ["/alarm-systems.html", "See alarm systems", "Alarm Systems"];
+  if (/cabling|antenna|communication/.test(text)) return ["/data-cabling-antennas.html", "See cabling & antennas", "TV and Antenna Installation"];
+  return ["/cctv-installation.html", "See CCTV installation", "CCTV Installation"];
 }
 
 function renderBlogIndex(posts) {
@@ -994,6 +1263,7 @@ function renderBlogIndex(posts) {
 
 function renderPost(post) {
   const canonical = `${site.url}/blog/${post.slug}/`;
+  const serviceLink = blogServiceLink(post);
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -1033,12 +1303,13 @@ function renderPost(post) {
           ${post.featuredImage ? `<img src="${post.featuredImage}" alt="${escapeHtml(post.title)}" class="blog-post__image" loading="eager">` : ""}
           <div class="blog-content">${post.body || ""}</div>
           <div class="blog-cta">
-            <h2>Need help with security cameras or alarms?</h2>
-            <p>Talk to Bannister Communications about a practical setup for your Maryborough home or business.</p>
+            <h2>Want a local installer to take care of it?</h2>
+            <p>Bannister Communications installs and services security systems across Maryborough, Hervey Bay and Gympie. Free, itemised quotes.</p>
             <div class="cta-buttons">
-              <a href="/contact.html" class="btn btn-primary">Request a Quote</a>
-              <a href="${site.phoneHref}" class="btn btn-secondary">Call ${site.phone}</a>
+              <a href="${quoteHref(serviceLink[2])}" class="btn btn-primary" data-track="quote_click" data-track-label="blog_cta">Request a Free Quote</a>
+              <a href="${site.phoneHref}" class="btn btn-secondary" data-track="call_click" data-track-label="blog_cta">Call ${site.phone}</a>
             </div>
+            <p class="blog-cta__link"><a href="${serviceLink[0]}">${escapeHtml(serviceLink[1])}</a></p>
           </div>
         </div>
       </article>`,
@@ -1057,6 +1328,12 @@ function writeBlog(posts) {
     ensureDir(postDir);
     fs.writeFileSync(path.join(postDir, "index.html"), html);
     fs.writeFileSync(path.join(outDir, "blog", `${post.slug}.html`), html);
+    if (post.oldSlug) {
+      const stub = redirectStub(`/blog/${post.slug}/`);
+      ensureDir(path.join(outDir, "blog", post.oldSlug));
+      fs.writeFileSync(path.join(outDir, "blog", post.oldSlug, "index.html"), stub);
+      fs.writeFileSync(path.join(outDir, "blog", `${post.oldSlug}.html`), stub);
+    }
   }
 }
 
@@ -1076,7 +1353,9 @@ function writeSitemap(posts) {
     { url: "/gympie.html", priority: "0.9", src: generatorInputs },
     { url: "/cctv-installation.html", priority: "0.9", src: generatorInputs },
     { url: "/alarm-systems.html", priority: "0.8", src: generatorInputs },
-    { url: "/starlink-wireless.html", priority: "0.8", src: generatorInputs },
+    { url: "/4g-solar-cameras.html", priority: "0.9", src: generatorInputs },
+    { url: "/cctv-maintenance.html", priority: "0.8", src: generatorInputs },
+    { url: "/point-to-point-wireless.html", priority: "0.8", src: generatorInputs },
     { url: "/data-cabling-antennas.html", priority: "0.8", src: generatorInputs },
     { url: "/blog/", priority: "0.7", src: ["scripts/build-site.js", "data/cmsBlogPosts.json"] },
   ];

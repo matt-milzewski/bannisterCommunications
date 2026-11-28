@@ -12,7 +12,59 @@ document.addEventListener('DOMContentLoaded', function() {
     initWhatsAppWidget();
     initImageLazyLoading();
     initAccessibility();
+    initServicePreselect();
+    initConversionTracking();
 });
+
+/**
+ * Send a GA4 event if the tag is on the page. No-op otherwise, so the site
+ * works the same before a measurement ID is configured.
+ */
+function trackEvent(name, params) {
+    if (typeof gtag === 'function') {
+        gtag('event', name, params || {});
+    }
+}
+
+/**
+ * Track the actions that count as leads: phone taps, WhatsApp, email and quote
+ * button clicks. Links can set data-track / data-track-label for detail; plain
+ * tel:, wa.me and mailto: links are picked up automatically.
+ */
+function initConversionTracking() {
+    document.addEventListener('click', function(event) {
+        const link = event.target.closest('a');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        let name = link.dataset.track || '';
+        if (!name) {
+            if (href.startsWith('tel:')) name = 'call_click';
+            else if (href.includes('wa.me/')) name = 'whatsapp_click';
+            else if (href.startsWith('mailto:')) name = 'email_click';
+            else if (href.startsWith('/contact.html')) name = 'quote_click';
+        }
+        if (!name) return;
+        trackEvent(name, {
+            link_label: link.dataset.trackLabel || link.textContent.trim().slice(0, 60),
+            page_path: window.location.pathname
+        });
+    });
+}
+
+/**
+ * /contact.html?service=CCTV%20Installation preselects the matching service so
+ * a visitor coming from a service page does not have to pick it again.
+ */
+function initServicePreselect() {
+    const select = document.getElementById('service');
+    if (!select) return;
+    const wanted = new URLSearchParams(window.location.search).get('service');
+    if (!wanted) return;
+    const match = Array.from(select.options).find(function(option) {
+        return option.value.toLowerCase() === wanted.toLowerCase();
+    });
+    if (match) select.value = match.value;
+}
 
 /**
  * Mobile Navigation Toggle
@@ -247,17 +299,18 @@ function initContactForm() {
                 }
             }
 
+            const serviceField = document.getElementById('service');
+            const submittedService = serviceField ? serviceField.value : '';
             successMessage.style.display = 'block';
             contactForm.reset();
             resetSubmissionMetadata();
             successMessage.scrollIntoView({ behavior: 'smooth' });
 
-            if (typeof gtag !== 'undefined') {
-                gtag('event', 'form_submit', {
-                    'form_name': 'contact_form',
-                    'form_transport': useAnchorForms ? 'anchor_forms' : 'formspree'
-                });
-            }
+            trackEvent('generate_lead', {
+                'form_name': 'contact_form',
+                'form_transport': useAnchorForms ? 'anchor_forms' : 'formspree',
+                'service': submittedService
+            });
         } catch (error) {
             errorMessage.style.display = 'block';
             errorMessage.scrollIntoView({ behavior: 'smooth' });
