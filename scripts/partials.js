@@ -26,8 +26,12 @@ const site = {
     "https://www.google.com/maps/search/?api=1&query=Bannister+Communications+Maryborough+QLD",
   licence: "4429602",
   abn: "32861916822",
-  cssVersion: "7",
-  jsVersion: "7",
+  cssVersion: "8",
+  jsVersion: "8",
+  // GA4 measurement ID (e.g. G-XXXXXXXXXX). Set the GA4_MEASUREMENT_ID repo
+  // variable in GitHub and the deploy build injects the tag on every page.
+  // Empty means no analytics tag is output.
+  ga4Id: String(process.env.GA4_MEASUREMENT_ID || "").trim(),
 };
 
 // Every asset served can be busted together off these two numbers.
@@ -41,10 +45,13 @@ const towns = [
 ];
 
 const serviceNav = [
-  { slug: "cctv-installation.html", label: "CCTV Installation" },
+  { slug: "cctv-installation.html", label: "CCTV & Security Cameras" },
+  { slug: "4g-solar-cameras.html", label: "4G & Solar Cameras" },
   { slug: "alarm-systems.html", label: "Alarm Systems" },
-  { slug: "starlink-wireless.html", label: "Starlink & Wireless" },
-  { slug: "data-cabling-antennas.html", label: "Data Cabling & Antennas" },
+  { slug: "access-control-intercoms.html", label: "Access Control & Intercoms" },
+  { slug: "cctv-maintenance.html", label: "CCTV Maintenance" },
+  { slug: "point-to-point-wireless.html", label: "Point-to-Point Wireless" },
+  { slug: "data-cabling-antennas.html", label: "TV Antennas & Data Cabling" },
 ];
 
 function escapeHtml(value = "") {
@@ -94,6 +101,10 @@ function navHtml(current = "") {
             <li><a href="/contact.html"${isCurrent("contact")}>Contact</a></li>
           </ul>
         </nav>
+        <a class="header-call" href="${site.phoneHref}" data-track="call_click" data-track-label="header">
+          <span class="header-call__label">Call Craig</span>
+          <span class="header-call__number">${site.phone}</span>
+        </a>
         <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       </div>
     </header>`;
@@ -134,6 +145,7 @@ function footerHtml() {
               <a href="${site.facebook}" target="_blank" rel="noopener">Facebook</a>
               <a href="${site.mapsUrl}" target="_blank" rel="noopener">Find us on Google</a>
             </p>
+            <p><a class="btn btn-primary footer-quote" href="/contact.html">Request a free quote</a></p>
           </div>
         </div>
         <div class="footer-bottom">
@@ -143,7 +155,7 @@ function footerHtml() {
       </div>
     </footer>
     <div class="mobile-cta-bar">
-      <a href="${site.phoneHref}" class="mobile-cta-call">Call Now</a>
+      <a href="${site.phoneHref}" class="mobile-cta-call" data-track="call_click" data-track-label="mobile_bar">Call Now</a>
       <a href="/contact.html" class="mobile-cta-quote">Get Quote</a>
     </div>`;
 }
@@ -165,6 +177,16 @@ function trustStripHtml() {
         </ul>
       </div>
     </div>`;
+}
+
+/* ----------------------------------------------------------- analytics */
+
+/** GA4 tag, or an empty string when no measurement ID is configured. */
+function analyticsHead() {
+  if (!/^G-[A-Z0-9]+$/i.test(site.ga4Id)) return "";
+  const id = escapeHtml(site.ga4Id);
+  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${id}");</script>`;
 }
 
 /* -------------------------------------------------------------- schema */
@@ -393,6 +415,9 @@ function injectIntoStatic(html, filename) {
     }
   }
 
+  const analytics = analyticsHead();
+  if (analytics) html = html.replace(/<\/head>/, `  ${analytics}\n</head>`);
+
   const crumb = STATIC_BREADCRUMB[filename];
   if (crumb) {
     const bc = {
@@ -418,6 +443,7 @@ module.exports = {
   towns,
   serviceNav,
   escapeHtml,
+  analyticsHead,
   navHtml,
   footerHtml,
   trustStripHtml,

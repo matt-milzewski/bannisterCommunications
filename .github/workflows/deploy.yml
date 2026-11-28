@@ -30,6 +30,7 @@ jobs:
           ANCHOR_CMS_API_BASE: ${{ vars.ANCHOR_CMS_API_BASE }}
           ANCHOR_CMS_SITE_ID: bannister-communications
           ANCHOR_FORMS_API_BASE: ${{ vars.ANCHOR_FORMS_API_BASE }}
+          GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
         run: npm run build
         
       - name: Configure AWS credentials

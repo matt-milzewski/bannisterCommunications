@@ -61,9 +61,17 @@ camera shot.
 | all 3 town pages | section | one dome/turret camera on a wall; one phone showing a camera feed; one technician on a ladder at an eave (no visible branding). |
 | `cctv-installation.html` | hero | camera close-up in daylight, residential or small commercial. |
 | `alarm-systems.html` | hero | alarm keypad or motion sensor on an interior wall. |
-| `starlink-wireless.html` | hero | Starlink dish on a roof or rural property (no prominent Starlink logo). |
+| `point-to-point-wireless.html` | hero | Wireless bridge mounted on a shed or pole with line of sight to the house. |
 | `data-cabling-antennas.html` | hero | tidy patch panel or Cat 6 termination, or a TV antenna on a Queensland roofline. |
 
 Until these are sourced, the town and service pages use an on-brand PSA Centrii
 equipment photo (`home-safety-connected.webp`) as the hero figure — a real product
 shot, not a misleading one — and the layout is ready to swap in a hero band.
+
+## Added November 2026
+
+| File | Source |
+| --- | --- |
+| `psa-solguard-360-4g-camera.webp` | Cropped from the PSA Products CENSLPTCAM-4G datasheet (V1.00, 14/10/2026), supplied by Craig |
+| `hikvision-point-to-point-wireless-bridge.webp` | Hikvision wireless bridge product image, supplied by Craig |
+| `tv-antenna-data-cabling.webp`, `-640.webp` | TV, antenna and data cabling banner, supplied by Craig |

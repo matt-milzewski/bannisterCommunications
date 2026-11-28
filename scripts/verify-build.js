@@ -57,9 +57,14 @@ const allPages = [
   "gympie.html",
   "cctv-installation.html",
   "alarm-systems.html",
-  "starlink-wireless.html",
   "data-cabling-antennas.html",
+  "4g-solar-cameras.html",
+  "access-control-intercoms.html",
+  "cctv-maintenance.html",
+  "point-to-point-wireless.html",
 ];
+
+const servicePageList = ["cctv-installation.html", "4g-solar-cameras.html", "alarm-systems.html", "access-control-intercoms.html", "cctv-maintenance.html", "point-to-point-wireless.html", "data-cabling-antennas.html"];
 
 /* ---- 1. Titles / H1s: no "Wide Bay" or "Regional Queensland" as the lead ---- */
 for (const page of allPages) {
@@ -79,13 +84,13 @@ for (const page of allPages) {
 
 /* ---- 2. Every service + town page names a town somewhere in a heading ---- */
 const townRe = /(Maryborough|Hervey Bay|Gympie|Fraser Coast)/;
-for (const page of ["cctv-installation.html", "alarm-systems.html", "starlink-wireless.html", "data-cabling-antennas.html", "maryborough.html", "hervey-bay.html", "gympie.html"]) {
+for (const page of [...servicePageList, "maryborough.html", "hervey-bay.html", "gympie.html"]) {
   const h2s = (read(page).match(/<h2[^>]*>[\s\S]*?<\/h2>/g) || []).join(" ");
   check(`${page} has at least one <h2> naming a town`, townRe.test(h2s));
 }
 
 /* ---- 3. Service pages no longer share the old identical H2 skeleton ---- */
-for (const page of ["cctv-installation.html", "alarm-systems.html", "starlink-wireless.html", "data-cabling-antennas.html"]) {
+for (const page of servicePageList) {
   assertNotIncludes(page, "A System Designed to Work in the Real World");
   assertNotIncludes(page, "What to Know Before Requesting a Quote");
   assertNotIncludes(page, "Wide Bay &amp; Gympie Based");
@@ -110,17 +115,17 @@ for (const page of allPages) {
 }
 
 /* ---- 5. BreadcrumbList schema on every non-home page ---- */
-for (const page of ["about.html", "services.html", "contact.html", "maryborough.html", "hervey-bay.html", "gympie.html", "cctv-installation.html", "alarm-systems.html", "starlink-wireless.html", "data-cabling-antennas.html"]) {
+for (const page of ["about.html", "services.html", "contact.html", "maryborough.html", "hervey-bay.html", "gympie.html", ...servicePageList]) {
   assertIncludes(page, '"@type":"BreadcrumbList"');
 }
 
 /* ---- 6. Town + service pages carry FAQPage schema ---- */
-for (const page of ["maryborough.html", "hervey-bay.html", "gympie.html", "cctv-installation.html", "alarm-systems.html", "starlink-wireless.html", "data-cabling-antennas.html"]) {
+for (const page of ["maryborough.html", "hervey-bay.html", "gympie.html", ...servicePageList]) {
   assertIncludes(page, '"@type":"FAQPage"');
 }
 
 /* ---- 7. Internal linking: services <-> towns ---- */
-for (const service of ["cctv-installation.html", "alarm-systems.html", "starlink-wireless.html", "data-cabling-antennas.html"]) {
+for (const service of servicePageList) {
   const html = read(service);
   for (const town of ["maryborough.html", "hervey-bay.html", "gympie.html"]) {
     check(`${service} links to /${town}`, html.includes(`href="/${town}"`));
@@ -128,12 +133,12 @@ for (const service of ["cctv-installation.html", "alarm-systems.html", "starlink
 }
 for (const town of ["maryborough.html", "hervey-bay.html", "gympie.html"]) {
   const html = read(town);
-  for (const service of ["cctv-installation.html", "alarm-systems.html", "starlink-wireless.html", "data-cabling-antennas.html"]) {
+  for (const service of servicePageList) {
     check(`${town} links to /${service}`, html.includes(`href="/${service}"`));
   }
 }
 const home = read("index.html");
-for (const link of ["/maryborough.html", "/hervey-bay.html", "/gympie.html", "/cctv-installation.html", "/alarm-systems.html", "/starlink-wireless.html", "/data-cabling-antennas.html"]) {
+for (const link of ["/maryborough.html", "/hervey-bay.html", "/gympie.html", ...servicePageList.map((p) => `/${p}`)]) {
   check(`index.html body links ${link}`, home.includes(`href="${link}"`));
 }
 
@@ -164,10 +169,10 @@ assertNotIncludes("contact.html", "__ANCHOR_FORMS_API_BASE__");
 /* ---- 11. Asset versions bumped and consistent ---- */
 for (const page of [...allPages, "404.html"]) {
   const html = read(page);
-  check(`${page} references style.css?v=7`, html.includes("style.css?v=7"));
-  check(`${page} has no stale style.css?v=6`, !html.includes("style.css?v=6"));
-  check(`${page} references main.js?v=7`, html.includes("main.js?v=7"));
-  check(`${page} has no stale main.js?v=4, v=5 or v=6`, !html.includes("main.js?v=4") && !html.includes("main.js?v=5") && !html.includes("main.js?v=6"));
+  check(`${page} references style.css?v=8`, html.includes("style.css?v=8"));
+  check(`${page} has no stale style.css?v=6 or v=7`, !/style\.css\?v=[67]"/.test(html));
+  check(`${page} references main.js?v=8`, html.includes("main.js?v=8"));
+  check(`${page} has no stale main.js?v=4 to v=7`, !/main\.js\?v=[4-7]"/.test(html));
 }
 
 /* ---- 12. Sitemap: real per-file lastmod (not all identical) ---- */
@@ -196,6 +201,38 @@ for (const img of [
 ]) {
   assertExists(img);
 }
+
+/* ---- 15. Starlink removed (Bannister does not install it) ---- */
+for (const page of [...allPages, "404.html"]) {
+  // The point-to-point page deliberately answers "Do you install Starlink? No."
+  const text = read(page)
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "")
+    .replace(/<details class="faq-item">\s*<summary><h3>Do you install Starlink[\s\S]*?<\/details>/, "");
+  check(`${page} no longer offers Starlink`, !/starlink/i.test(text));
+}
+check("sitemap has no starlink-wireless.html", !sitemap.includes("starlink-wireless"));
+for (const loc of ["/4g-solar-cameras.html", "/point-to-point-wireless.html", "/access-control-intercoms.html", "/cctv-maintenance.html"]) {
+  check(`sitemap has ${loc}`, sitemap.includes(`https://www.bannistercommunications.com${loc}`));
+}
+
+/* ---- 16. Old URLs forward instead of 404ing ---- */
+assertIncludes("starlink-wireless.html", 'content="noindex, follow"');
+assertIncludes("starlink-wireless.html", 'url=/point-to-point-wireless.html');
+
+/* ---- 17. Hervey Bay page targets its top queries ---- */
+{
+  const hb = read("hervey-bay.html");
+  check("hervey-bay title names security cameras", /security cameras/i.test(titleOf(hb)));
+  check("hervey-bay title names security systems", /security systems/i.test(titleOf(hb)));
+  check("hervey-bay links to access control page", hb.includes('href="/access-control-intercoms.html"'));
+}
+
+/* ---- 18. Conversion hooks ---- */
+for (const page of [...allPages]) {
+  check(`${page} header has a call button`, read(page).includes('class="header-call"'));
+}
+assertIncludes("4g-solar-cameras.html", "/contact.html?service=4G%20%2F%20Solar%20Camera");
+assertIncludes("contact.html", 'value="4G / Solar Camera"');
 
 if (fs.existsSync(path.join(outDir, "test.html"))) {
   failures += 1;

@@ -1,6 +1,51 @@
-# Changed URLs and manual steps — local SEO rebuild
+# Changed URLs and manual steps
 
-Branch: `seo-local-rebuild`. This file is the handback list for Matt.
+## Refresh, November 2026 (branch `refresh-4g-p2p-conversion`)
+
+Driven by the Search Console export for 26 May to 25 Nov 2026 (84 clicks, 4,644
+impressions, almost every click branded; Hervey Bay queries sitting at position 14 to 30).
+
+### New pages (request indexing in Search Console once live)
+
+| URL | Targets |
+| --- | --- |
+| `/4g-solar-cameras.html` | 4G / solar cameras, PSA Centrii SolGuard 360 4G (CENSLPTCAM-4G) spotlight from the PSA datasheet |
+| `/access-control-intercoms.html` | "school key fob security systems hervey bay" (83 impr, pos 14), Salto/fob queries |
+| `/cctv-maintenance.html` | "business cctv maintenance", "cctv maintenance plan", checklist queries (about 300 impr, pos 13) |
+| `/point-to-point-wireless.html` | Replaces `/starlink-wireless.html`. Hikvision wireless bridges. |
+
+### Changed pages
+
+| URL | What changed |
+| --- | --- |
+| `/hervey-bay.html` | Title now "Security Cameras & Security Systems Hervey Bay", new H1/meta, commercial and schools section, links to access control and 4G pages |
+| `/data-cabling-antennas.html` | Retitled to lead with TV antenna installation ("tv antenna installation hervey bay", pos 26); new banner image |
+| All town + service pages | New split hero, quote links preselect the service on the contact form, accordion FAQs, Starlink removed |
+| `/`, `/services.html`, `/about.html`, `/contact.html` | Starlink removed; 4G, access control, maintenance and wireless link services added; homepage rebuilt with "How it works" and 8 service cards |
+| Blog posts | Contextual call to action per post (maintenance posts point to `/cctv-maintenance.html` etc.) |
+
+### Removed / moved
+
+| Old URL | New URL | How |
+| --- | --- | --- |
+| `/starlink-wireless.html` | `/point-to-point-wireless.html` | Build writes a noindex meta-refresh stub; CloudFront function does the real 301 |
+| `/blog/untitlcctv-camera-placement-where-should-security-cameras-be-installeded-post/` | `/blog/where-to-place-security-cameras/` | `BLOG_SLUG_FIXES` in build + stub + CloudFront 301 |
+| `/blog/untitled-pos/` | `/blog/cctv-installation-cost/` | Same |
+
+Craig can also fix those two slugs in the CMS. If he does, the build map just stops matching; update the CloudFront map to the new slugs.
+
+### Manual steps for Matt
+
+1. **The non-www redirect is still not live.** On 28 Nov `https://bannistercommunications.com/` served the page directly instead of a 301, and Search Console shows the homepage and ~10 blog posts indexed on both hosts. Deploy `infra/cloudfront-redirects.js` as described in section 2a below (it supersedes the code block there), publish it and associate it with distribution `E3KB8JOG7W9DQD`, then invalidate `/*`. Check with `curl -sI https://bannistercommunications.com/` (expect 301 to www).
+2. **Analytics / conversions.** The site had no analytics, so there was no way to tell which keywords produce enquiries. Create a GA4 property, then add a GitHub repo variable `GA4_MEASUREMENT_ID` (e.g. `G-XXXXXXX`). The next deploy injects the tag. Events sent: `call_click`, `whatsapp_click`, `email_click`, `quote_click` (with a label for which button) and `generate_lead` on successful form submit. Mark `generate_lead` and `call_click` as key events in GA4, and link GA4 to Search Console.
+3. **Google Business Profile.** Add the new services (4G cameras, access control, CCTV maintenance, wireless links) and remove Starlink if it is listed.
+4. Request indexing for the four new pages and `/hervey-bay.html`.
+
+---
+
+## Earlier: local SEO rebuild (branch `seo-local-rebuild`)
+
+This section is the original handback list for Matt.
 Everything under `/blog/` is untouched (Craig owns it).
 
 ---
