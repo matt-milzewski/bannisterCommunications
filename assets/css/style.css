@@ -3325,7 +3325,10 @@ details.faq-item > p { padding: 0 1.25rem 1.25rem; margin: 0; color: var(--muted
         padding-bottom: 1rem;
     }
 
-    html.nav-open, html.nav-open body { overflow: hidden; }
+    /* Lock only the viewport. Putting overflow:hidden on body as well made body
+       the sticky header's scroll container, so when the page was scrolled the
+       header (and the menu under it) jumped back to the top of the page. */
+    html.nav-open { overflow: hidden; }
 
     .nav a { padding: 0.85rem 1.25rem; border-bottom: 1px solid #f0f1f3; }
 
@@ -3375,3 +3378,13 @@ details.faq-item > p { padding: 0 1.25rem 1.25rem; margin: 0; color: var(--muted
 
     .nav .submenu a { padding: 0.75rem 1.25rem 0.75rem 2rem; font-size: 0.95rem; }
 }
+
+/* Links inside the red CTA band were brand red on red and unreadable. */
+.cta-section a:not(.btn) {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.cta-section a:not(.btn):hover,
+.cta-section a:not(.btn):focus { color: #ffe1e3; }

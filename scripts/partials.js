@@ -26,8 +26,8 @@ const site = {
     "https://www.google.com/maps/search/?api=1&query=Bannister+Communications+Maryborough+QLD",
   licence: "4429602",
   abn: "32861916822",
-  cssVersion: "9",
-  jsVersion: "9",
+  cssVersion: "10",
+  jsVersion: "10",
   // GA4 measurement ID (e.g. G-XXXXXXXXXX). Set the GA4_MEASUREMENT_ID repo
   // variable in GitHub and the deploy build injects the tag on every page.
   // Empty means no analytics tag is output.

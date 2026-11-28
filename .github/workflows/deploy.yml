@@ -42,7 +42,15 @@ jobs:
           
       - name: Sync files to S3
         run: |
-          aws s3 sync _site/ s3://bannistercommunications --delete --exclude ".DS_Store"
+          aws s3 sync _site/ s3://bannistercommunications --delete --exclude ".DS_Store" \
+            --cache-control "public, max-age=86400"
+          # HTML must always be revalidated, otherwise phones keep showing old
+          # pages for days (no Cache-Control means browsers guess). CSS/JS are
+          # cache-busted with ?v= so they can keep the long cache above.
+          aws s3 cp _site/ s3://bannistercommunications --recursive \
+            --exclude "*" --include "*.html" \
+            --cache-control "no-cache, must-revalidate" \
+            --content-type "text/html; charset=utf-8"
           
       - name: Deploy CloudFront redirects (non-www and moved URLs)
         # Needs cloudfront:*Function* plus Get/UpdateDistribution on the deploy
