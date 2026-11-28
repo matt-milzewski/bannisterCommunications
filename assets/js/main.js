@@ -75,25 +75,41 @@ function initMobileNav() {
     
     if (!menuToggle || !nav) return;
     
+    function setOpen(open) {
+        nav.classList.toggle('active', open);
+        // Lock the page behind the menu so scrolling moves the menu, not the page
+        document.documentElement.classList.toggle('nav-open', open);
+        menuToggle.setAttribute('aria-expanded', open);
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        if (open) nav.scrollTop = 0;
+    }
+
     menuToggle.addEventListener('click', function() {
-        nav.classList.toggle('active');
-        
-        // Update ARIA attributes for accessibility
-        const isExpanded = nav.classList.contains('active');
-        menuToggle.setAttribute('aria-expanded', isExpanded);
-        
-        // Update button text for screen readers
-        menuToggle.setAttribute('aria-label', isExpanded ? 'Close navigation' : 'Open navigation');
+        setOpen(!nav.classList.contains('active'));
     });
-    
-    // Close mobile nav when clicking nav links
-    const navLinks = nav.querySelectorAll('a');
-    navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            nav.classList.remove('active');
-            menuToggle.setAttribute('aria-expanded', 'false');
-            menuToggle.setAttribute('aria-label', 'Open navigation');
+
+    // Services / Locations expand in place on mobile
+    nav.querySelectorAll('.submenu-toggle').forEach(function(button) {
+        button.addEventListener('click', function() {
+            const item = button.closest('.has-submenu');
+            const open = !item.classList.contains('open');
+            item.classList.toggle('open', open);
+            button.setAttribute('aria-expanded', open);
         });
+    });
+
+    // Close mobile nav when clicking nav links or pressing Escape
+    nav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() { setOpen(false); });
+    });
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && nav.classList.contains('active')) {
+            setOpen(false);
+            menuToggle.focus();
+        }
+    });
+    window.addEventListener('resize', function() {
+        if (window.innerWidth >= 768 && nav.classList.contains('active')) setOpen(false);
     });
     
     // Close mobile nav when clicking outside
@@ -584,7 +600,7 @@ function addSkipToMainLink() {
     // Styles for skip link
     skipLink.style.cssText = `
         position: absolute;
-        top: -40px;
+        top: -100px;
         left: 6px;
         background: #C1272D;
         color: white;
@@ -601,7 +617,7 @@ function addSkipToMainLink() {
     });
     
     skipLink.addEventListener('blur', function() {
-        this.style.top = '-40px';
+        this.style.top = '-100px';
     });
     
     document.body.insertBefore(skipLink, document.body.firstChild);
