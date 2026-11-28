@@ -3306,3 +3306,72 @@ details.faq-item > p { padding: 0 1.25rem 1.25rem; margin: 0; color: var(--muted
 @media (min-width: 1024px) {
     .footer-content { grid-template-columns: 1.3fr 1fr 1fr 1.2fr; }
 }
+
+/* ------------------------------------------------ mobile menu (v9 fix)
+   The open menu used to be taller than the phone screen, and with the header
+   pinned there was no way to scroll to the bottom items. Now the menu scrolls
+   inside itself, the page behind it is locked, and the Services / Locations
+   lists collapse behind a toggle. */
+.submenu-toggle { display: none; }
+
+@media (max-width: 767px) {
+    .nav.active {
+        max-height: calc(100vh - 68px);
+        max-height: calc(100dvh - 68px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        border-top: 1px solid var(--line);
+        padding-bottom: 1rem;
+    }
+
+    html.nav-open, html.nav-open body { overflow: hidden; }
+
+    .nav a { padding: 0.85rem 1.25rem; border-bottom: 1px solid #f0f1f3; }
+
+    .nav .has-submenu {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: stretch;
+    }
+
+    .nav .has-submenu > a { grid-column: 1; }
+
+    .submenu-toggle {
+        display: block;
+        grid-column: 2;
+        width: 56px;
+        border: 0;
+        border-left: 1px solid #f0f1f3;
+        border-bottom: 1px solid #f0f1f3;
+        background: transparent;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .submenu-toggle::before {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 9px;
+        height: 9px;
+        margin: -7px 0 0 -5px;
+        content: "";
+        border-right: 2px solid var(--ink);
+        border-bottom: 2px solid var(--ink);
+        transform: rotate(45deg);
+        transition: transform 0.2s ease, margin 0.2s ease;
+    }
+
+    .has-submenu.open > .submenu-toggle::before { transform: rotate(-135deg); margin-top: -2px; }
+
+    .nav .has-submenu > .submenu {
+        display: none;
+        grid-column: 1 / -1;
+        background: var(--soft);
+    }
+
+    .nav .has-submenu.open > .submenu { display: flex; }
+
+    .nav .submenu a { padding: 0.75rem 1.25rem 0.75rem 2rem; font-size: 0.95rem; }
+}

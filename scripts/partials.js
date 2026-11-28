@@ -26,8 +26,8 @@ const site = {
     "https://www.google.com/maps/search/?api=1&query=Bannister+Communications+Maryborough+QLD",
   licence: "4429602",
   abn: "32861916822",
-  cssVersion: "8",
-  jsVersion: "8",
+  cssVersion: "9",
+  jsVersion: "9",
   // GA4 measurement ID (e.g. G-XXXXXXXXXX). Set the GA4_MEASUREMENT_ID repo
   // variable in GitHub and the deploy build injects the tag on every page.
   // Empty means no analytics tag is output.
@@ -85,14 +85,16 @@ function navHtml(current = "") {
             <li><a href="/about.html"${isCurrent("about")}>About</a></li>
             <li class="has-submenu">
               <a href="/services.html"${isCurrent("services")}>Services</a>
-              <ul class="submenu">
+              <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-services" aria-label="Show services"></button>
+              <ul class="submenu" id="submenu-services">
                 <li><a href="/services.html">All services</a></li>
                 ${serviceLinks}
               </ul>
             </li>
             <li class="has-submenu">
               <a href="/services.html#locations">Locations</a>
-              <ul class="submenu">
+              <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-locations" aria-label="Show locations"></button>
+              <ul class="submenu" id="submenu-locations">
                 ${townLinks}
               </ul>
             </li>

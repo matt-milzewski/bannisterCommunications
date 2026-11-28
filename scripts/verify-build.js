@@ -168,10 +168,11 @@ assertNotIncludes("contact.html", "__ANCHOR_FORMS_API_BASE__");
 /* ---- 11. Asset versions bumped and consistent ---- */
 for (const page of [...allPages, "404.html"]) {
   const html = read(page);
-  check(`${page} references style.css?v=8`, html.includes("style.css?v=8"));
-  check(`${page} has no stale style.css?v=6 or v=7`, !/style\.css\?v=[67]"/.test(html));
-  check(`${page} references main.js?v=8`, html.includes("main.js?v=8"));
-  check(`${page} has no stale main.js?v=4 to v=7`, !/main\.js\?v=[4-7]"/.test(html));
+  check(`${page} references style.css?v=9`, html.includes("style.css?v=9"));
+  check(`${page} has no stale style.css?v=6 to v=8`, !/style\.css\?v=[678]"/.test(html));
+  check(`${page} references main.js?v=9`, html.includes("main.js?v=9"));
+  check(`${page} has no stale main.js?v=4 to v=8`, !/main\.js\?v=[4-8]"/.test(html));
+  check(`${page} has collapsible mobile submenus`, (html.match(/class="submenu-toggle"/g) || []).length === 2);
 }
 
 /* ---- 12. Sitemap: real per-file lastmod (not all identical) ---- */
