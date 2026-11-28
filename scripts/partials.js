@@ -26,7 +26,7 @@ const site = {
     "https://www.google.com/maps/search/?api=1&query=Bannister+Communications+Maryborough+QLD",
   licence: "4429602",
   abn: "32861916822",
-  cssVersion: "10",
+  cssVersion: "11",
   jsVersion: "10",
   // GA4 measurement ID (e.g. G-XXXXXXXXXX). Set the GA4_MEASUREMENT_ID repo
   // variable in GitHub and the deploy build injects the tag on every page.
@@ -50,6 +50,7 @@ const serviceNav = [
   { slug: "alarm-systems.html", label: "Alarm Systems" },
   { slug: "cctv-maintenance.html", label: "CCTV Maintenance" },
   { slug: "point-to-point-wireless.html", label: "Point-to-Point Wireless" },
+  { slug: "wifi-installation.html", label: "WiFi Installation" },
   { slug: "data-cabling-antennas.html", label: "TV Antennas & Data Cabling" },
 ];
 
