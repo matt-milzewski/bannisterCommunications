@@ -61,9 +61,10 @@ const allPages = [
   "4g-solar-cameras.html",
   "cctv-maintenance.html",
   "point-to-point-wireless.html",
+  "wifi-installation.html",
 ];
 
-const servicePageList = ["cctv-installation.html", "4g-solar-cameras.html", "alarm-systems.html", "cctv-maintenance.html", "point-to-point-wireless.html", "data-cabling-antennas.html"];
+const servicePageList = ["cctv-installation.html", "4g-solar-cameras.html", "alarm-systems.html", "cctv-maintenance.html", "point-to-point-wireless.html", "wifi-installation.html", "data-cabling-antennas.html"];
 
 /* ---- 1. Titles / H1s: no "Wide Bay" or "Regional Queensland" as the lead ---- */
 for (const page of allPages) {
@@ -168,7 +169,7 @@ assertNotIncludes("contact.html", "__ANCHOR_FORMS_API_BASE__");
 /* ---- 11. Asset versions bumped and consistent ---- */
 for (const page of [...allPages, "404.html"]) {
   const html = read(page);
-  check(`${page} references style.css?v=10`, html.includes("style.css?v=10"));
+  check(`${page} references style.css?v=11`, html.includes("style.css?v=11"));
   check(`${page} has no stale style.css?v=6 to v=9`, !/style\.css\?v=[6-9]"/.test(html));
   check(`${page} references main.js?v=10`, html.includes("main.js?v=10"));
   check(`${page} has no stale main.js?v=4 to v=9`, !/main\.js\?v=[4-9]"/.test(html));
@@ -211,7 +212,7 @@ for (const page of [...allPages, "404.html"]) {
   check(`${page} no longer offers Starlink`, !/starlink/i.test(text));
 }
 check("sitemap has no starlink-wireless.html", !sitemap.includes("starlink-wireless"));
-for (const loc of ["/4g-solar-cameras.html", "/point-to-point-wireless.html", "/cctv-maintenance.html"]) {
+for (const loc of ["/4g-solar-cameras.html", "/point-to-point-wireless.html", "/cctv-maintenance.html", "/wifi-installation.html"]) {
   check(`sitemap has ${loc}`, sitemap.includes(`https://www.bannistercommunications.com${loc}`));
 }
 

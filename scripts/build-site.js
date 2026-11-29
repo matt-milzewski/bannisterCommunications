@@ -213,8 +213,8 @@ const servicePages = [
     heading: "CCTV Maintenance, Servicing & Repairs on the Fraser Coast",
     intro:
       "Most CCTV problems are found at the worst possible time: right after an incident, when a camera turns out to be fogged, misaligned or not recording. Bannister Communications services, repairs and upgrades CCTV systems for businesses, schools, body corporates and homes across Maryborough, Hervey Bay and Gympie, including systems we did not install.",
-    image: "/assets/images/guardian.jpg",
-    imageAlt: "PSA Guardian camera checked during a CCTV maintenance visit",
+    image: "/assets/images/cctv-maintenance-technician.webp",
+    imageAlt: "Technician servicing a CCTV recorder and network rack during a maintenance visit",
     h2Benefits: "Why Regular CCTV Maintenance Matters for Fraser Coast Businesses",
     h2Scope: "What a CCTV Service Visit Covers",
     h2Local: "CCTV Servicing in Maryborough, Hervey Bay and Gympie",
@@ -309,6 +309,75 @@ const servicePages = [
     ],
   },
   {
+    slug: "wifi-installation.html",
+    title: "WiFi Installation | Maryborough, Hervey Bay & Gympie",
+    description:
+      "Professional WiFi installation with Ruijie Reyee access points for homes, businesses, sheds and workshops. Fraser Coast and Gympie. Call 0416 945 872.",
+    name: "Professional WiFi Installation",
+    short: "WiFi Installation",
+    quoteService: "WiFi Installation",
+    keywords: ["wifi", "wi-fi", "access point", "ruijie", "reyee", "wireless network"],
+    eyebrow: "Reliable WiFi. Better coverage. Faster connections.",
+    heading: "Professional WiFi Installation in Maryborough, Hervey Bay & Gympie",
+    intro:
+      "Tired of slow WiFi, dropped connections or dead zones around your property? Bannister Communications designs and installs reliable wireless networks for homes, businesses, sheds, workshops and commercial properties across Maryborough, Hervey Bay and Gympie. We use quality Ruijie Reyee WiFi access points, positioned and configured so you get strong coverage where you actually need it.",
+    image: "/assets/images/ruijie-reyee-wifi-access-point.webp",
+    imageAlt: "Ruijie Reyee ceiling-mount WiFi access point",
+    h2Benefits: "What Professionally Installed WiFi Gives You",
+    h2Scope: "Our WiFi Services",
+    h2Local: "WiFi Installers for Maryborough, Hervey Bay and Gympie",
+    h2Related: "Extend Your Network Further",
+    h2Cta: "Need Better WiFi Coverage?",
+    benefits: [
+      ["No more dead zones", "Access points are placed around the building, rather than relying on one router in a corner, so the bedrooms, office, back deck and shed all get a usable signal."],
+      ["Stable, seamless connections", "Devices move between access points as you walk around the property, so video calls, streaming and cameras stay connected."],
+      ["Designed around your property", "We look at the building layout, wall materials, outbuildings and how you use each space before recommending how many access points you need and where they go."],
+    ],
+    included: [
+      "Residential WiFi installations",
+      "Business and commercial WiFi networks",
+      "Ruijie Reyee access point installation and configuration",
+      "Indoor and outdoor WiFi coverage",
+      "Shed, workshop and garage WiFi",
+      "Extended coverage for large and acreage properties",
+      "Wireless network upgrades",
+      "Network cabling and configuration",
+      "WiFi troubleshooting and maintenance",
+    ],
+    extra: `
+      <section class="detail-benefits">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Quality equipment</p>
+            <h2>Why We Use Ruijie Reyee Access Points</h2>
+            <p>Ruijie Reyee offers modern wireless networking technology built for reliable connectivity, flexible network management and room to grow. It suits a single home just as well as an office, shop or multi-building rural property.</p>
+          </div>
+          <div class="detail-card-grid">
+            <article class="detail-card">
+              <h3>One network, every building</h3>
+              <p>Need WiFi in a shed or granny flat away from the house? We can carry the network there with cabling or a <a href="/point-to-point-wireless.html">point-to-point wireless link</a> and add an access point at the far end.</p>
+            </article>
+            <article class="detail-card">
+              <h3>Locally owned and licensed</h3>
+              <p>Bannister Communications is a locally owned, licensed security and communications provider based in Maryborough, with friendly local service before and after the install.</p>
+            </article>
+            <article class="detail-card">
+              <h3>Free site inspection</h3>
+              <p>We walk the property, check where coverage drops out and give you a clear quote for a WiFi setup that fits.</p>
+              <a href="/contact.html?service=WiFi%20Installation" data-track="quote_click" data-track-label="wifi_site_inspection">Book a free site inspection</a>
+            </article>
+          </div>
+        </div>
+      </section>`,
+    questions: [
+      ["Why is my WiFi slow in some rooms?", "A single router struggles to cover a whole home, especially through brick, tiled or older Queenslander walls, or out to a deck or shed. Adding professionally placed access points spreads strong coverage across the property."],
+      ["Are access points better than WiFi extenders?", "Usually, yes. Extenders often halve the speed and create separate networks. Access points connected back to your network give consistent speed and let devices move around the property without dropping out."],
+      ["Can you get WiFi to my shed, workshop or garage?", "Yes. We install indoor and outdoor access points and can run cabling or a wireless link to outbuildings, so the shed or workshop has a reliable connection."],
+      ["Do you install WiFi for businesses?", "Yes. We install WiFi networks for offices, shops, workshops and commercial properties across Maryborough, Hervey Bay and Gympie, with secure configuration to suit how the business works."],
+      ["Do you supply the internet connection?", "No. We design and install the WiFi network that carries your existing internet connection around the property."],
+    ],
+  },
+  {
     slug: "data-cabling-antennas.html",
     title: "TV Antenna Installation & Data Cabling | Maryborough & Hervey Bay",
     description:
@@ -368,6 +437,19 @@ const townPages = [
     metaDescription:
       "Maryborough CCTV, alarm, 4G camera and data cabling installation from a local, licensed installer with 25+ years' experience. Call 0416 945 872.",
     h1: "CCTV, Alarms & Security Systems in Maryborough",
+    community: `
+      <section class="detail-scope community-section">
+        <div class="container detail-scope__grid">
+          <div>
+            <p class="eyebrow">Part of the Maryborough community</p>
+            <h2>Proud Sponsor of the Maryborough Bears</h2>
+            <p>Bannister Communications is a proud sponsor of the Maryborough Bears Australian Football Club for the 2027 AFL Wide Bay season. Backing local footy is one way we support the town we have called home for more than 25 years. <a href="/about.html#community">Read more about our community support</a>.</p>
+          </div>
+          <figure class="community-logo community-logo--small">
+            <img src="/assets/images/maryborough-bears-afc-logo-240.webp" alt="Maryborough Bears Australian Football Club logo" width="240" height="240" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>`,
     image: "/assets/images/home-safety-connected.webp",
     lead:
       "Maryborough is home for Bannister Communications. Craig Bannister has lived and worked here for more than 25 years, and most weeks the van never leaves the Fraser Coast. We install and maintain CCTV, alarm systems, 4G solar cameras, point-to-point wireless, data cabling and TV antennas for Maryborough homes, businesses, sheds and rural blocks — with the short response times and after-install support that only a local installer can give.",
@@ -910,6 +992,13 @@ const TOWN_SERVICE_BLOCKS = [
     anchor: "point-to-point wireless links",
   },
   {
+    slug: "wifi-installation.html",
+    h3: "WiFi installation",
+    copy: () =>
+      `Ruijie Reyee WiFi access points for homes, businesses, sheds and workshops, positioned to remove dead zones and give strong, stable coverage across the whole property.`,
+    anchor: "WiFi installation",
+  },
+  {
     slug: "data-cabling-antennas.html",
     h3: "TV antennas & data cabling",
     copy: () =>
@@ -1099,6 +1188,7 @@ function renderTownPage(town) {
         intro: "",
       })}
       ${renderReviewSection({ reviews, heading: "What customers say" })}
+      ${town.community || ""}
       <section class="faq-section detail-faq">
         <div class="container">
           <div class="section-heading">
@@ -1219,6 +1309,7 @@ function blogServiceLink(post) {
   if (/maint|checklist|storm|service/.test(text)) return ["/cctv-maintenance.html", "Book a CCTV service", "Maintenance/Upgrades"];
   if (/solguard|sol guard|solar|4g/.test(text)) return ["/4g-solar-cameras.html", "See 4G & solar cameras", "4G / Solar Camera"];
   if (/alarm/.test(text)) return ["/alarm-systems.html", "See alarm systems", "Alarm Systems"];
+  if (/wifi|wi-fi|access point/.test(text)) return ["/wifi-installation.html", "See WiFi installation", "WiFi Installation"];
   if (/cabling|antenna|communication/.test(text)) return ["/data-cabling-antennas.html", "See cabling & antennas", "TV and Antenna Installation"];
   return ["/cctv-installation.html", "See CCTV installation", "CCTV Installation"];
 }
@@ -1356,6 +1447,7 @@ function writeSitemap(posts) {
     { url: "/4g-solar-cameras.html", priority: "0.9", src: generatorInputs },
     { url: "/cctv-maintenance.html", priority: "0.8", src: generatorInputs },
     { url: "/point-to-point-wireless.html", priority: "0.8", src: generatorInputs },
+    { url: "/wifi-installation.html", priority: "0.8", src: generatorInputs },
     { url: "/data-cabling-antennas.html", priority: "0.8", src: generatorInputs },
     { url: "/blog/", priority: "0.7", src: ["scripts/build-site.js", "data/cmsBlogPosts.json"] },
   ];
