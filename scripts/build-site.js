@@ -530,7 +530,7 @@ const townPages = [
       "Cooloola Cove", "Goomeri", "Kilkivan",
     ],
     suburbNote:
-      "This is the area we aim to cover around Gympie. Some of the outer Mary Valley and North Burnett towns depend on the week's schedule — call and we will tell you straight away whether we can get to your address. (Craig to confirm the full travel list.)",
+      "This is the area we aim to cover around Gympie. Some of the outer Mary Valley and North Burnett towns depend on the week's schedule — call and we will tell you straight away whether we can get to your address.",
     considerationsHeading: "What to Think About for a Gympie Installation",
     considerations: [
       ["Acreage and distance from town",
@@ -1286,13 +1286,36 @@ function cleanTitle(value = "") {
   return String(value).replace(/^untitl(?:ed)?(?:[\s-]*post)?\s*/i, "").trim();
 }
 
+const LEGACY_IMAGE_MAP = {
+  "/assets/images/Home_Safety_connected.jpg": "/assets/images/home-safety-connected.webp",
+  "/assets/images/active_deterrence_system.jpg": "/assets/images/active-deterrence-system.webp",
+  "/assets/images/gate_keeper.jpg": "/assets/images/gate-keeper-intercom.webp",
+  "/assets/images/new_logo.PNG": "/assets/images/bannister-logo.webp",
+  "/assets/images/Craig.png": "/assets/images/craig-bannister.webp",
+};
+
+function normalizeLegacyImages(post) {
+  const next = { ...post };
+  if (next.featuredImage && LEGACY_IMAGE_MAP[next.featuredImage]) {
+    next.featuredImage = LEGACY_IMAGE_MAP[next.featuredImage];
+  }
+  if (next.body) {
+    let body = next.body;
+    for (const [legacyPath, modernPath] of Object.entries(LEGACY_IMAGE_MAP)) {
+      body = body.split(legacyPath).join(modernPath);
+    }
+    next.body = body;
+  }
+  return next;
+}
+
 function readPosts() {
   if (!fs.existsSync(dataPath)) return [];
   return JSON.parse(fs.readFileSync(dataPath, "utf8"))
     .filter((post) => post.status === "published")
     .map((post) => {
       const fixed = BLOG_SLUG_FIXES[post.slug];
-      const next = { ...post, title: cleanTitle(post.title) || post.title };
+      const next = normalizeLegacyImages({ ...post, title: cleanTitle(post.title) || post.title });
       if (post.seoTitle) next.seoTitle = cleanTitle(post.seoTitle) || next.title;
       if (fixed) {
         next.oldSlug = post.slug;
@@ -1411,19 +1434,16 @@ function writeBlog(posts) {
   ensureDir(path.join(outDir, "blog"));
   const indexHtml = renderBlogIndex(posts);
   fs.writeFileSync(path.join(outDir, "blog", "index.html"), indexHtml);
-  fs.writeFileSync(path.join(outDir, "blog.html"), indexHtml);
 
   for (const post of posts) {
     const html = renderPost(post);
     const postDir = path.join(outDir, "blog", post.slug);
     ensureDir(postDir);
     fs.writeFileSync(path.join(postDir, "index.html"), html);
-    fs.writeFileSync(path.join(outDir, "blog", `${post.slug}.html`), html);
     if (post.oldSlug) {
       const stub = redirectStub(`/blog/${post.slug}/`);
       ensureDir(path.join(outDir, "blog", post.oldSlug));
       fs.writeFileSync(path.join(outDir, "blog", post.oldSlug, "index.html"), stub);
-      fs.writeFileSync(path.join(outDir, "blog", `${post.oldSlug}.html`), stub);
     }
   }
 }

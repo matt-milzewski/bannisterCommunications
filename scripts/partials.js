@@ -22,6 +22,7 @@ const site = {
   phoneE164: "+61416945872",
   email: "support@bannistercommunications.com",
   facebook: "https://www.facebook.com/bcommunicarions",
+  instagram: "https://www.instagram.com/banncomm/",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Bannister+Communications+Maryborough+QLD",
   licence: "4429602",
@@ -145,6 +146,7 @@ function footerHtml() {
             <p>Email: <a href="mailto:${site.email}">${site.email}</a></p>
             <p class="footer-social">
               <a href="${site.facebook}" target="_blank" rel="noopener">Facebook</a>
+              <a href="${site.instagram}" target="_blank" rel="noopener">Instagram</a>
               <a href="${site.mapsUrl}" target="_blank" rel="noopener">Find us on Google</a>
             </p>
             <p><a class="btn btn-primary footer-quote" href="/contact.html">Request a free quote</a></p>
@@ -225,11 +227,11 @@ function localBusinessLd() {
     ],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "00:00",
-      closes: "23:59",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "07:00",
+      closes: "18:00",
     },
-    sameAs: [site.facebook],
+    sameAs: [site.facebook, site.instagram],
   };
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 }

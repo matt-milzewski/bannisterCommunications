@@ -104,12 +104,14 @@ for (const page of [...allPages, "404.html", "blog/index.html"]) {
   check(`${page} nav links to a town page`, html.includes('href="/hervey-bay.html"'));
   check(`${page} nav has Services submenu`, html.includes("has-submenu"));
   check(`${page} footer links Facebook`, html.includes("facebook.com/bcommunicarions"));
+  check(`${page} footer links Instagram`, html.includes("instagram.com/banncomm/"));
   check(`${page} exactly one mobile-cta-bar`, (html.match(/mobile-cta-bar/g) || []).length >= 1);
 }
 for (const page of allPages) {
   const html = read(page);
   check(`${page} has one LocalBusiness JSON-LD`, (html.match(/"@type":\s*\["LocalBusiness","ProfessionalService"\]/g) || []).length === 1);
-  check(`${page} LocalBusiness sameAs is Facebook only`, /"sameAs":\["https:\/\/www\.facebook\.com\/bcommunicarions"\]/.test(html));
+  check(`${page} LocalBusiness sameAs includes Facebook and Instagram`, /"sameAs":\["https:\/\/www\.facebook\.com\/bcommunicarions","https:\/\/www\.instagram\.com\/banncomm\/"\]/.test(html));
+  check(`${page} LocalBusiness opening hours 07:00-18:00`, html.includes('"opens":"07:00","closes":"18:00"') && !html.includes('"closes":"23:59"'));
   check(`${page} has no aggregateRating markup`, !html.includes('"aggregateRating"'));
   check(`${page} has no Review schema`, !/"@type":\s*"Review"/.test(html));
 }
@@ -188,9 +190,14 @@ check("sitemap still lists both blog posts", sitemap.includes("/blog/security-ca
 /* ---- 13. Blog untouched ---- */
 assertIncludes("blog/index.html", "Security Tips and CCTV Advice");
 assertIncludes("blog/security-camera-installation-maryborough-homes/index.html", "BlogPosting");
+assertNotIncludes("blog/security-camera-installation-maryborough-homes/index.html", "Home_Safety_connected.jpg");
 assertIncludes("blog/cctv-maintenance-checklist-small-businesses/index.html", "CCTV Maintenance Checklist");
 assertNotIncludes("blog/index.html", "Alarm Systems vs CCTV: What Does Your Property Need?");
 assertIncludes("admin/index.html", 'const SITE_ID = "bannister-communications";');
+assertNotIncludes("gympie.html", "Craig to confirm");
+assertIncludes("robots.txt", "Disallow: /admin/");
+check("blog.html duplicate is not generated", !fs.existsSync(path.join(outDir, "blog.html")));
+check("blog post .html duplicate is not generated", !fs.existsSync(path.join(outDir, "blog/cctv-maintenance-checklist-small-businesses.html")));
 
 /* ---- 14. Images referenced still exist ---- */
 for (const img of [

@@ -4,8 +4,8 @@ Allow: /
 # Sitemap
 Sitemap: https://www.bannistercommunications.com/sitemap.xml
 
-# Disallow admin areas (if any are added later)
-# Disallow: /admin/
+# Disallow admin areas
+Disallow: /admin/
 # Disallow: /private/
 
 # Allow all search engines to crawl the site

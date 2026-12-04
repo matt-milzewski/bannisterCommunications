@@ -58,6 +58,11 @@ function handler(event) {
   var host = (request.headers.host && request.headers.host.value || '').toLowerCase();
   var uri = request.uri;
   var target = MOVED[uri];
+  if (!target && uri === '/blog.html') {
+    target = '/blog/';
+  } else if (!target && uri.indexOf('/blog/') === 0 && uri.slice(-5) === '.html') {
+    target = uri.slice(0, -5) + '/';
+  }
 
   var qs = Object.keys(request.querystring).length
     ? '?' + Object.keys(request.querystring)
