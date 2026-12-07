@@ -154,7 +154,7 @@ function footerHtml() {
         </div>
         <div class="footer-bottom">
           <p>&copy; ${year} Bannister Communications. Security Licence #${site.licence} | ABN: ${site.abn}</p>
-          <p>Website built by <a href="https://anchorwebco.com.au" target="_blank" rel="noopener">Anchor Web Co.</a></p>
+          <p>Website built by <a href="https://www.anchorwebco.com.au/" target="_blank" rel="noopener">Anchor Web Co.</a></p>
         </div>
       </div>
     </footer>
